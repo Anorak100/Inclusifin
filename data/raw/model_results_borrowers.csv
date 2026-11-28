@@ -1,0 +1,5 @@
+,R2_country_holdout,MAE_units_country,R2_later_years,MAE_units_later
+Baseline: mean,-0.034,161.908,-0.412,195.776
+Linear (ridge),0.629,104.327,0.635,129.958
+Random Forest,0.654,89.505,0.747,69.621
+Gradient Boosting,0.672,91.282,0.766,71.778
