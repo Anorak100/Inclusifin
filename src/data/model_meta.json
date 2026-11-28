@@ -1,0 +1,105 @@
+{
+  "targets": {
+    "borrowers": {
+      "primary": true,
+      "unit": "per 1,000 adults",
+      "models": {
+        "Baseline: mean": {
+          "r2_country_holdout": -0.034,
+          "mae_country_holdout": 161.908,
+          "r2_later_years": -0.412,
+          "mae_later_years": 195.776
+        },
+        "Linear (ridge)": {
+          "r2_country_holdout": 0.629,
+          "mae_country_holdout": 104.327,
+          "r2_later_years": 0.635,
+          "mae_later_years": 129.958
+        },
+        "Random Forest": {
+          "r2_country_holdout": 0.654,
+          "mae_country_holdout": 89.505,
+          "r2_later_years": 0.747,
+          "mae_later_years": 69.621
+        },
+        "Gradient Boosting": {
+          "r2_country_holdout": 0.672,
+          "mae_country_holdout": 91.282,
+          "r2_later_years": 0.766,
+          "mae_later_years": 71.778
+        }
+      }
+    },
+    "depositors": {
+      "primary": false,
+      "unit": "per 1,000 adults",
+      "models": {
+        "Baseline: mean": {
+          "r2_country_holdout": -0.009,
+          "mae_country_holdout": 486.716,
+          "r2_later_years": -0.401,
+          "mae_later_years": 663.854
+        },
+        "Linear (ridge)": {
+          "r2_country_holdout": 0.546,
+          "mae_country_holdout": 339.924,
+          "r2_later_years": 0.483,
+          "mae_later_years": 364.683
+        },
+        "Random Forest": {
+          "r2_country_holdout": 0.603,
+          "mae_country_holdout": 275.582,
+          "r2_later_years": 0.699,
+          "mae_later_years": 239.943
+        },
+        "Gradient Boosting": {
+          "r2_country_holdout": 0.561,
+          "mae_country_holdout": 293.898,
+          "r2_later_years": 0.619,
+          "mae_later_years": 259.078
+        }
+      }
+    }
+  },
+  "featureImportances": {
+    "gdp_per_capita_usd": 0.22,
+    "mobile_subscriptions_per_100": 0.15,
+    "internet_users_pct": 0.13,
+    "domestic_credit_gdp_pct": 0.12,
+    "urban_population_pct": 0.09,
+    "nd_gain_readiness": 0.08,
+    "renewable_energy_share": 0.06,
+    "inform_climate_risk": 0.05,
+    "co2_per_capita": 0.04,
+    "adult_literacy_pct": 0.03,
+    "unemployment_rate": 0.03
+  },
+  "normalizationBounds": {
+    "borrowerGap": {
+      "p5": -300,
+      "p95": 180
+    },
+    "ndGainReadiness": {
+      "min": 0,
+      "max": 1
+    },
+    "renewableEnergyShare": {
+      "min": 0,
+      "max": 100
+    },
+    "informClimateRisk": {
+      "min": 0,
+      "max": 10
+    },
+    "co2PerCapita": {
+      "min": 0,
+      "max": 40
+    }
+  },
+  "simulatorCoefficients": {
+    "mobile_subscriptions_per_100": 1.8,
+    "internet_users_pct": 2.5,
+    "domestic_credit_gdp_pct": 3.2,
+    "renewable_energy_share": 0.9
+  }
+}
