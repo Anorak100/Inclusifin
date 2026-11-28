@@ -29,6 +29,13 @@ export interface GapData {
   nYears: number;
 }
 
+/** Compact yearly series for country charts */
+export interface CountryYearPoint {
+  year: number;
+  borrowersPer1000?: number;
+  depositorsPer1000?: number;
+}
+
 /** Enriched country record from countries.json */
 export interface CountryRecord {
   iso3: string;
@@ -38,6 +45,8 @@ export interface CountryRecord {
   incomeGroup: string;
   borrower?: GapData;
   depositor?: GapData;
+  latestYear?: number;
+  timeSeries?: CountryYearPoint[];
   // Climate & sustainability indicators (from panel when available)
   ndGainReadiness?: number;
   renewableEnergyShare?: number;
@@ -105,6 +114,8 @@ export interface ModelMeta {
   featureImportances: Record<string, number>;
   normalizationBounds: Record<string, { min?: number; max?: number; p5?: number; p95?: number }>;
   simulatorCoefficients: Record<string, number>;
+  panelDerived?: boolean;
+  panelRows?: number;
 }
 
 /** Gemini API route response */

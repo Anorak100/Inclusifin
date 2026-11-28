@@ -7,11 +7,15 @@ import { Sliders, AlertCircle } from "lucide-react";
 
 interface WhatIfSimulatorProps {
   country: CountryRecord;
+  coefficients?: Record<string, number>;
 }
 
-export default function WhatIfSimulator({ country }: WhatIfSimulatorProps) {
+export default function WhatIfSimulator({
+  country,
+  coefficients,
+}: WhatIfSimulatorProps) {
   const [input, setInput] = useState<SimulationInput>(defaultSimulationInput());
-  const result: SimulationResult = simulate(country, input);
+  const result: SimulationResult = simulate(country, input, coefficients);
 
   const updateInput = (key: keyof SimulationInput, value: number) => {
     setInput((prev) => ({ ...prev, [key]: value }));

@@ -104,7 +104,12 @@ export default async function CountryPage({ params }: CountryPageProps) {
 
       {/* What-If Simulator */}
       <div className="mb-6">
-        <WhatIfSimulator country={country} />
+        <WhatIfSimulator
+          country={country}
+          coefficients={
+            modelMetaData.simulatorCoefficients as Record<string, number>
+          }
+        />
       </div>
 
       {/* Peer comparison */}

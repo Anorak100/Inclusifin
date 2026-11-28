@@ -10,11 +10,13 @@ import type { CountryRecord, SimulationInput, SimulationResult } from "./types";
 // These approximate how predicted borrower penetration changes per unit
 // change in each lever. Will be replaced by actual model exports.
 // ---------------------------------------------------------------------------
+// Fallback coeffs (panel-derived GB mean +1 unit effects). Prefer
+// model_meta.json simulatorCoefficients when callers pass them in.
 const DEFAULT_COEFFICIENTS = {
-  mobile_subscriptions_per_100: 1.8,
-  internet_users_pct: 2.5,
-  domestic_credit_gdp_pct: 3.2,
-  renewable_energy_share: 0.9,
+  mobile_subscriptions_per_100: 0.2198,
+  internet_users_pct: -0.0739,
+  domestic_credit_gdp_pct: 0.9214,
+  renewable_energy_share: 2.3031,
 };
 
 /** Slider bounds for each lever */

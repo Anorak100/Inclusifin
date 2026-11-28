@@ -7,8 +7,9 @@ import type { CountryRecord, GoalConfig, ScoredMarket } from "./types";
 // ---------------------------------------------------------------------------
 // Normalization bounds (from model_meta.json — hardcoded fallback)
 // ---------------------------------------------------------------------------
-const GAP_P5 = -300;
-const GAP_P95 = 180;
+// Winsorization bounds from opportunity-gap distribution (model_meta.json)
+const GAP_P5 = -264.58;
+const GAP_P95 = 170.83;
 
 /** Min-max scale a value to [0, 100] with winsorization */
 function minMaxScale(value: number, min: number, max: number): number {
