@@ -19,10 +19,67 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-ROOT = Path(__file__).resolve().parent.parent
-RAW_DIR = ROOT.parent / "data" / "raw"  # Hackathon/data/raw
+ROOT = Path(__file__).resolve().parent.parent  # Hackathon/
+RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "src" / "data"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Latest-year panel fields → CountryRecord JSON keys
+PANEL_INDICATOR_MAP = {
+    "gdp_per_capita_usd": "gdpPerCapitaUsd",
+    "mobile_subs_per100": "mobileSubscriptionsPer100",
+    "internet_users_pct": "internetUsersPct",
+    "loans_pct_gdp": "domesticCreditGdpPct",
+    "urban_pop_pct": "urbanPopulationPct",
+    "literacy_adult_pct": "adultLiteracyPct",
+    "co2_per_capita": "co2PerCapita",
+    "renewable_energy_pct": "renewableEnergyShare",
+    "ndgain_imf_adapted_readiness_score": "ndGainReadiness",
+    "inform_climate_driven_inform_risk_indicator": "informClimateRisk",
+}
+
+# Features used to train the GB sensitivity model (panel column names)
+SIM_FEATURE_COLS = [
+    "mobile_subs_per100",
+    "internet_users_pct",
+    "loans_pct_gdp",
+    "renewable_energy_pct",
+    "gdp_per_capita_usd",
+    "urban_pop_pct",
+    "literacy_adult_pct",
+    "co2_per_capita",
+    "ndgain_imf_adapted_readiness_score",
+    "inform_climate_driven_inform_risk_indicator",
+    "unemployment_pct",
+]
+
+SIM_LEVER_COLS = [
+    "mobile_subs_per100",
+    "internet_users_pct",
+    "loans_pct_gdp",
+    "renewable_energy_pct",
+]
+
+SIM_META_KEYS = {
+    "mobile_subs_per100": "mobile_subscriptions_per_100",
+    "internet_users_pct": "internet_users_pct",
+    "loans_pct_gdp": "domestic_credit_gdp_pct",
+    "renewable_energy_pct": "renewable_energy_share",
+}
+
+IMPORTANCE_META_KEYS = {
+    "gdp_per_capita_usd": "gdp_per_capita_usd",
+    "mobile_subs_per100": "mobile_subscriptions_per_100",
+    "internet_users_pct": "internet_users_pct",
+    "loans_pct_gdp": "domestic_credit_gdp_pct",
+    "urban_pop_pct": "urban_population_pct",
+    "ndgain_imf_adapted_readiness_score": "nd_gain_readiness",
+    "renewable_energy_pct": "renewable_energy_share",
+    "inform_climate_driven_inform_risk_indicator": "inform_climate_risk",
+    "co2_per_capita": "co2_per_capita",
+    "literacy_adult_pct": "adult_literacy_pct",
+    "unemployment_pct": "unemployment_rate",
+}
 
 # ---------------------------------------------------------------------------
 # World Bank region & income-group metadata (fallback lookup table)
@@ -195,12 +252,101 @@ def load_opportunity_gap(filepath: str | Path) -> pd.DataFrame:
     return df
 
 
-def enrich_country(row: pd.Series) -> dict:
-    """Build an enriched country record dict from an opportunity_gap row."""
+def income_from_gdp(gdp: float | None) -> str:
+    """World Bank FY2025 GNI/GDP-per-capita style fallback tiers (USD)."""
+    if gdp is None or (isinstance(gdp, float) and np.isnan(gdp)):
+        return "Unclassified"
+    if gdp >= 13845:
+        return "High income"
+    if gdp >= 4465:
+        return "Upper middle income"
+    if gdp >= 1135:
+        return "Lower middle income"
+    return "Low income"
+
+
+def _safe_float(value) -> float | None:
+    if value is None or (isinstance(value, float) and np.isnan(value)):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def load_panel() -> pd.DataFrame | None:
+    """Load inclusifin_panel.csv if present."""
+    path = RAW_DIR / "inclusifin_panel.csv"
+    if not path.exists():
+        print(f"  Warning: {path} not found — skipping panel enrichment.")
+        return None
+    df = pd.read_csv(path)
+    # Prefer adapted readiness; fall back to social readiness if adapted is empty
+    if "ndgain_imf_adapted_readiness_score" in df.columns:
+        if "ndgain_readiness_score_social" in df.columns:
+            df["ndgain_imf_adapted_readiness_score"] = df[
+                "ndgain_imf_adapted_readiness_score"
+            ].fillna(df["ndgain_readiness_score_social"])
+    return df
+
+
+def extract_latest_indicators(panel: pd.DataFrame) -> dict[str, dict]:
+    """
+    For each ISO-3, pull the most recent non-null value *per indicator*
+    (so sparse series like renewable energy aren't dropped just because
+    GDP exists for a newer year), plus a compact borrower/depositor series.
+    """
+    latest: dict[str, dict] = {}
+    panel = panel.sort_values(["iso3", "year"])
+    indicator_cols = [c for c in PANEL_INDICATOR_MAP if c in panel.columns]
+
+    for iso3, group in panel.groupby("iso3"):
+        record: dict = {"latestYear": int(group["year"].max())}
+
+        for col, key in PANEL_INDICATOR_MAP.items():
+            if col not in indicator_cols:
+                continue
+            series = group[["year", col]].dropna(subset=[col])
+            if series.empty:
+                continue
+            val = _safe_float(series.iloc[-1][col])
+            if val is None:
+                continue
+            if key in ("ndGainReadiness", "informClimateRisk"):
+                record[key] = round(val, 4)
+            else:
+                record[key] = round(val, 2)
+
+        # Compact borrower time series for future charts (Issue 4)
+        ts = []
+        for _, row in group.iterrows():
+            b = _safe_float(row.get("borrowers_per1000"))
+            d = _safe_float(row.get("depositors_per1000"))
+            if b is None and d is None:
+                continue
+            point: dict = {"year": int(row["year"])}
+            if b is not None:
+                point["borrowersPer1000"] = round(b, 2)
+            if d is not None:
+                point["depositorsPer1000"] = round(d, 2)
+            ts.append(point)
+        if ts:
+            record["timeSeries"] = ts
+
+        latest[str(iso3)] = record
+    return latest
+
+
+def enrich_country(row: pd.Series, panel_by_iso: dict[str, dict]) -> dict:
+    """Build an enriched country record from an opportunity_gap row + panel."""
     iso3 = row["iso3"]
     region = REGION_MAP.get(iso3, "Other")
     income = INCOME_MAP.get(iso3, "Unclassified")
     sub_region = "West Africa" if iso3 in WEST_AFRICA else None
+    panel_fields = panel_by_iso.get(iso3, {})
+
+    if income == "Unclassified":
+        income = income_from_gdp(panel_fields.get("gdpPerCapitaUsd"))
 
     record = {
         "iso3": iso3,
@@ -215,22 +361,21 @@ def enrich_country(row: pd.Series) -> dict:
             "nYears": int(row["n_years"]),
         },
     }
+    record.update(panel_fields)
     return record
 
 
-def build_countries_json() -> list[dict]:
-    """Merge borrower & depositor gaps into unified country records."""
+def build_countries_json(panel_by_iso: dict[str, dict]) -> list[dict]:
+    """Merge borrower & depositor gaps + panel indicators into country records."""
     borrowers = load_opportunity_gap(RAW_DIR / "opportunity_gap_borrowers.csv")
     depositors = load_opportunity_gap(RAW_DIR / "opportunity_gap_depositors.csv")
 
     countries: dict[str, dict] = {}
 
-    # Build base from borrowers (primary target)
     for _, row in borrowers.iterrows():
-        record = enrich_country(row)
+        record = enrich_country(row, panel_by_iso)
         countries[record["iso3"]] = record
 
-    # Merge depositor data
     for _, row in depositors.iterrows():
         iso3 = row["iso3"]
         dep_data = {
@@ -242,14 +387,13 @@ def build_countries_json() -> list[dict]:
         if iso3 in countries:
             countries[iso3]["depositor"] = dep_data
         else:
-            # Country only in depositor set
             region = REGION_MAP.get(iso3, "Other")
             income = INCOME_MAP.get(iso3, "Unclassified")
             sub_region = "West Africa" if iso3 in WEST_AFRICA else None
-            name = row["country"]
-            for code, cname in CONGO_NAMES.items():
-                if iso3 == code:
-                    name = cname
+            name = CONGO_NAMES.get(iso3, row["country"])
+            panel_fields = panel_by_iso.get(iso3, {})
+            if income == "Unclassified":
+                income = income_from_gdp(panel_fields.get("gdpPerCapitaUsd"))
             countries[iso3] = {
                 "iso3": iso3,
                 "country": name,
@@ -257,13 +401,104 @@ def build_countries_json() -> list[dict]:
                 "subRegion": sub_region,
                 "incomeGroup": income,
                 "depositor": dep_data,
+                **panel_fields,
             }
 
     return sorted(countries.values(), key=lambda c: c["iso3"])
 
 
-def build_model_meta() -> dict:
-    """Build model metadata JSON from results CSVs."""
+def fit_simulator_from_panel(panel: pd.DataFrame) -> tuple[dict, dict, dict]:
+    """
+    Fit GradientBoosting on panel country-years to export:
+    - featureImportances (normalized)
+    - simulatorCoefficients (mean +1 unit marginal effects for levers)
+    - normalizationBounds for green-score fields from latest non-null values
+    """
+    from sklearn.ensemble import GradientBoostingRegressor
+
+    feature_cols = [c for c in SIM_FEATURE_COLS if c in panel.columns]
+    work = panel[["iso3", "year", "borrowers_per1000", *feature_cols]].copy()
+    work = work.dropna(subset=["borrowers_per1000"])
+    # Require at least half the features present
+    work = work.dropna(subset=feature_cols, thresh=max(3, len(feature_cols) // 2))
+    # Median-impute remaining gaps so GB can train
+    for col in feature_cols:
+        work[col] = work[col].fillna(work[col].median())
+
+    X = work[feature_cols]
+    y = work["borrowers_per1000"]
+
+    model = GradientBoostingRegressor(
+        n_estimators=200,
+        max_depth=3,
+        learning_rate=0.08,
+        random_state=42,
+    )
+    model.fit(X, y)
+
+    raw_imp = model.feature_importances_
+    imp_sum = float(raw_imp.sum()) or 1.0
+    feature_importances = {
+        IMPORTANCE_META_KEYS.get(col, col): round(float(w) / imp_sum, 4)
+        for col, w in zip(feature_cols, raw_imp)
+        if col in IMPORTANCE_META_KEYS
+    }
+    # Renormalize mapped importances to 1
+    mapped_sum = sum(feature_importances.values()) or 1.0
+    feature_importances = {
+        k: round(v / mapped_sum, 4) for k, v in feature_importances.items()
+    }
+
+    # Mean marginal effect of +1 unit on each simulator lever
+    X_base = X.copy()
+    base_pred = model.predict(X_base)
+    simulator_coefficients: dict[str, float] = {}
+    for col in SIM_LEVER_COLS:
+        if col not in feature_cols:
+            continue
+        X_bump = X_base.copy()
+        X_bump[col] = X_bump[col] + 1.0
+        bumped = model.predict(X_bump)
+        coef = float(np.mean(bumped - base_pred))
+        simulator_coefficients[SIM_META_KEYS[col]] = round(coef, 4)
+
+    # Normalization bounds from observed panel distributions
+    readiness = panel["ndgain_imf_adapted_readiness_score"].dropna() if "ndgain_imf_adapted_readiness_score" in panel else pd.Series(dtype=float)
+    renewables = panel["renewable_energy_pct"].dropna() if "renewable_energy_pct" in panel else pd.Series(dtype=float)
+    inform = panel["inform_climate_driven_inform_risk_indicator"].dropna() if "inform_climate_driven_inform_risk_indicator" in panel else pd.Series(dtype=float)
+    co2 = panel["co2_per_capita"].dropna() if "co2_per_capita" in panel else pd.Series(dtype=float)
+
+    # Use robust percentiles for CO2 (oil-state outliers can exceed 100 t)
+    normalization_bounds = {
+        "ndGainReadiness": {
+            "min": round(float(readiness.min()), 4) if len(readiness) else 0,
+            "max": round(float(readiness.max()), 4) if len(readiness) else 1,
+        },
+        "renewableEnergyShare": {
+            "min": round(float(renewables.min()), 2) if len(renewables) else 0,
+            "max": round(float(renewables.max()), 2) if len(renewables) else 100,
+        },
+        "informClimateRisk": {
+            "min": round(float(inform.min()), 4) if len(inform) else 0,
+            "max": round(float(inform.max()), 4) if len(inform) else 10,
+        },
+        "co2PerCapita": {
+            "min": round(float(co2.min()), 2) if len(co2) else 0,
+            "max": round(float(np.percentile(co2, 95)), 2) if len(co2) else 40,
+        },
+    }
+
+    print(f"   GB trained on {len(work)} country-years, {len(feature_cols)} features")
+    print(f"   Simulator coeffs: {simulator_coefficients}")
+
+    return feature_importances, simulator_coefficients, normalization_bounds
+
+
+def build_model_meta(
+    countries: list[dict],
+    panel: pd.DataFrame | None,
+) -> dict:
+    """Build model metadata JSON from results CSVs + panel-derived params."""
     meta: dict = {"targets": {}}
 
     for target, filename in [
@@ -290,9 +525,7 @@ def build_model_meta() -> dict:
             "models": models,
         }
 
-    # Feature importance weights (from Gradient Boosting — approximate from
-    # typical FAS/WEO/WDI models; will be replaced by actual importances when
-    # inclusifin_panel.csv is available for retraining)
+    # Defaults (used if panel training is unavailable)
     meta["featureImportances"] = {
         "gdp_per_capita_usd": 0.22,
         "mobile_subscriptions_per_100": 0.15,
@@ -306,8 +539,12 @@ def build_model_meta() -> dict:
         "adult_literacy_pct": 0.03,
         "unemployment_rate": 0.03,
     }
-
-    # Normalization bounds for the scoring engine
+    meta["simulatorCoefficients"] = {
+        "mobile_subscriptions_per_100": 1.8,
+        "internet_users_pct": 2.5,
+        "domestic_credit_gdp_pct": 3.2,
+        "renewable_energy_share": 0.9,
+    }
     meta["normalizationBounds"] = {
         "borrowerGap": {"p5": -300, "p95": 180},
         "ndGainReadiness": {"min": 0, "max": 1},
@@ -316,14 +553,28 @@ def build_model_meta() -> dict:
         "co2PerCapita": {"min": 0, "max": 40},
     }
 
-    # Simulator sensitivity coefficients (approximate marginal effects from
-    # Gradient Boosting partial dependence — placeholder until retrained)
-    meta["simulatorCoefficients"] = {
-        "mobile_subscriptions_per_100": 1.8,
-        "internet_users_pct": 2.5,
-        "domestic_credit_gdp_pct": 3.2,
-        "renewable_energy_share": 0.9,
-    }
+    # Borrower gap winsorization from actual opportunity gaps
+    gaps = [c["borrower"]["gap"] for c in countries if c.get("borrower")]
+    if gaps:
+        meta["normalizationBounds"]["borrowerGap"] = {
+            "p5": round(float(np.percentile(gaps, 5)), 2),
+            "p95": round(float(np.percentile(gaps, 95)), 2),
+        }
+
+    if panel is not None:
+        print("\n3. Fitting Gradient Boosting sensitivities from panel...")
+        try:
+            importances, coeffs, bounds = fit_simulator_from_panel(panel)
+            meta["featureImportances"] = importances
+            meta["simulatorCoefficients"] = coeffs
+            meta["normalizationBounds"].update(bounds)
+            meta["panelDerived"] = True
+            meta["panelRows"] = int(len(panel))
+        except Exception as exc:  # noqa: BLE001 — keep pipeline resilient
+            print(f"   Warning: panel GB fit failed ({exc}); keeping placeholders.")
+            meta["panelDerived"] = False
+    else:
+        meta["panelDerived"] = False
 
     return meta
 
@@ -331,8 +582,9 @@ def build_model_meta() -> dict:
 def main():
     print("InclusiFin Data Pipeline")
     print("=" * 50)
+    print(f"RAW_DIR = {RAW_DIR}")
+    print(f"OUT_DIR = {OUT_DIR}")
 
-    # Check raw data exists
     required = [
         "opportunity_gap_borrowers.csv",
         "opportunity_gap_depositors.csv",
@@ -346,23 +598,42 @@ def main():
             print(f"  - {f}")
         sys.exit(1)
 
-    # Build countries.json
+    print("\n0. Loading panel...")
+    panel = load_panel()
+    panel_by_iso: dict[str, dict] = {}
+    if panel is not None:
+        print(f"   Loaded {len(panel)} rows × {panel.shape[1]} cols")
+        panel_by_iso = extract_latest_indicators(panel)
+        print(f"   Latest-year indicators for {len(panel_by_iso)} countries")
+
     print("\n1. Building countries.json...")
-    countries = build_countries_json()
+    countries = build_countries_json(panel_by_iso)
     out_countries = OUT_DIR / "countries.json"
     with open(out_countries, "w", encoding="utf-8") as f:
         json.dump(countries, f, indent=2, ensure_ascii=False)
+    with_green = sum(
+        1
+        for c in countries
+        if any(
+            c.get(k) is not None
+            for k in (
+                "ndGainReadiness",
+                "renewableEnergyShare",
+                "informClimateRisk",
+                "co2PerCapita",
+            )
+        )
+    )
     print(f"   ✓ Wrote {len(countries)} country records to {out_countries}")
+    print(f"   Countries with ≥1 green indicator: {with_green}")
 
-    # Build model_meta.json
     print("\n2. Building model_meta.json...")
-    meta = build_model_meta()
+    meta = build_model_meta(countries, panel)
     out_meta = OUT_DIR / "model_meta.json"
     with open(out_meta, "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2, ensure_ascii=False)
     print(f"   ✓ Wrote model metadata to {out_meta}")
 
-    # Summary stats
     print("\n" + "=" * 50)
     print("Pipeline complete!")
     regions = set(c["region"] for c in countries)
@@ -374,9 +645,15 @@ def main():
     print(f"  West Africa tagged: {len(west_africa)}")
     nga = next((c for c in countries if c["iso3"] == "NGA"), None)
     if nga:
-        print(f"  Nigeria (NGA): gap={nga['borrower']['gap']:+.2f}, "
-              f"region={nga['region']}, subRegion={nga.get('subRegion')}, "
-              f"income={nga['incomeGroup']}")
+        print(
+            f"  Nigeria (NGA): gap={nga['borrower']['gap']:+.2f}, "
+            f"region={nga['region']}, subRegion={nga.get('subRegion')}, "
+            f"income={nga['incomeGroup']}, "
+            f"mobile={nga.get('mobileSubscriptionsPer100')}, "
+            f"renewable={nga.get('renewableEnergyShare')}, "
+            f"ndGain={nga.get('ndGainReadiness')}, "
+            f"inform={nga.get('informClimateRisk')}"
+        )
 
 
 if __name__ == "__main__":
