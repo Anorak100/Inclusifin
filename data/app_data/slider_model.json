@@ -1,0 +1,53 @@
+{
+ "what_it_is": "Differences between countries, not proven causes. Not a forecast.",
+ "target_scale": "log1p(borrowers per 1,000 adults)",
+ "r2_unseen_countries": 0.642,
+ "coef_per_unit": {
+  "log_gdp_pc": 0.2974195396442529,
+  "mobile_subs_per100": 0.008696257429607505,
+  "internet_users_pct": 0.013862865287972998,
+  "urban_pop_pct": -0.0015006185447925615,
+  "loans_pct_gdp": 0.0067633073531073225,
+  "renewable_energy_pct": -0.0003203616498945328
+ },
+ "formula": "new_expected = expm1( log1p(expected) + sum(coef[f] * (new[f] - base[f])) ); for income use log(gdp) so new[log_gdp_pc]=base+ln(1+pct_change)",
+ "bounds": {
+  "internet_users_pct": [
+   0,
+   100
+  ],
+  "mobile_subs_per100": [
+   0,
+   200
+  ],
+  "loans_pct_gdp": [
+   0,
+   200
+  ],
+  "urban_pop_pct": [
+   0,
+   100
+  ],
+  "renewable_energy_pct": [
+   0,
+   100
+  ],
+  "log_gdp_pc": [
+   null,
+   null
+  ]
+ },
+ "typical_effects": {
+  "log_gdp_pc": 1.029,
+  "mobile_subs_per100": 1.091,
+  "internet_users_pct": 1.149,
+  "urban_pop_pct": 0.985,
+  "loans_pct_gdp": 1.07,
+  "renewable_energy_pct": 0.997
+ },
+ "weak_inputs": [
+  "urban_pop_pct",
+  "renewable_energy_pct"
+ ],
+ "typical_model_error_pct": 57
+}
