@@ -107,7 +107,6 @@ export interface ScoredMarket {
   rangeLow: number;
   rangeHigh: number;
   reason: string;
-  shortlistOrder: number;
 }
 
 export interface SimulationInput {
