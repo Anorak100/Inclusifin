@@ -120,7 +120,7 @@ export function rankMarkets(
   config: GoalConfig
 ): ScoredMarket[] {
   // 1. Filter
-  let filtered = countries.filter((c) => {
+  const filtered = countries.filter((c) => {
     // Must have borrower data
     if (!c.borrower) return false;
 

@@ -12,6 +12,26 @@ interface MarketRankingTableProps {
 type SortKey = "rank" | "totalScore" | "gapScore" | "greenScore" | "borrowerGap";
 type SortDir = "asc" | "desc";
 
+function SortHeader({
+  label,
+  field,
+  onSort,
+}: {
+  label: string;
+  field: SortKey;
+  onSort: (field: SortKey) => void;
+}) {
+  return (
+    <button
+      onClick={() => onSort(field)}
+      className="flex items-center gap-1 text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-gray-700 transition-colors"
+    >
+      {label}
+      <ArrowUpDown className="w-3 h-3" />
+    </button>
+  );
+}
+
 export default function MarketRankingTable({ markets }: MarketRankingTableProps) {
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
@@ -31,16 +51,6 @@ export default function MarketRankingTable({ markets }: MarketRankingTableProps)
       setSortDir(key === "rank" ? "asc" : "desc");
     }
   };
-
-  const SortHeader = ({ label, field }: { label: string; field: SortKey }) => (
-    <button
-      onClick={() => toggleSort(field)}
-      className="flex items-center gap-1 text-xs font-medium text-gray-500 uppercase tracking-wider hover:text-gray-700 transition-colors"
-    >
-      {label}
-      <ArrowUpDown className="w-3 h-3" />
-    </button>
-  );
 
   if (markets.length === 0) {
     return (
@@ -69,7 +79,7 @@ export default function MarketRankingTable({ markets }: MarketRankingTableProps)
           <thead>
             <tr className="bg-gray-50">
               <th className="px-4 py-3 text-left">
-                <SortHeader label="#" field="rank" />
+                <SortHeader label="#" field="rank" onSort={toggleSort} />
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Country
@@ -78,16 +88,16 @@ export default function MarketRankingTable({ markets }: MarketRankingTableProps)
                 Region
               </th>
               <th className="px-4 py-3 text-left">
-                <SortHeader label="Total Score" field="totalScore" />
+                <SortHeader label="Total Score" field="totalScore" onSort={toggleSort} />
               </th>
               <th className="px-4 py-3 text-left">
-                <SortHeader label="Gap Score" field="gapScore" />
+                <SortHeader label="Gap Score" field="gapScore" onSort={toggleSort} />
               </th>
               <th className="px-4 py-3 text-left">
-                <SortHeader label="Green Score" field="greenScore" />
+                <SortHeader label="Green Score" field="greenScore" onSort={toggleSort} />
               </th>
               <th className="px-4 py-3 text-left">
-                <SortHeader label="Borrower Gap" field="borrowerGap" />
+                <SortHeader label="Borrower Gap" field="borrowerGap" onSort={toggleSort} />
               </th>
               <th className="px-4 py-3"></th>
             </tr>
