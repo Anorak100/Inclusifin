@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { CountryRecord } from "@/lib/types";
@@ -17,6 +18,24 @@ export function generateStaticParams() {
 
 interface CountryPageProps {
   params: Promise<{ iso3: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: CountryPageProps): Promise<Metadata> {
+  const { iso3 } = await params;
+  const country = countries.find(
+    (c) => c.iso3.toLowerCase() === iso3.toLowerCase()
+  );
+  if (!country) return {};
+  const title = `${country.country} — InclusiFin`;
+  const description = `Financial inclusion opportunity gap, climate readiness and what-if simulation for ${country.country}.`;
+  return {
+    title,
+    description,
+    openGraph: { title, description },
+    twitter: { title, description },
+  };
 }
 
 export default async function CountryPage({ params }: CountryPageProps) {
@@ -50,7 +69,7 @@ export default async function CountryPage({ params }: CountryPageProps) {
 
       {/* Country header */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-start justify-between">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 mb-2">
               {country.country}

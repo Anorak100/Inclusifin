@@ -7,9 +7,10 @@ import { MessageSquare, Sparkles, AlertCircle, Loader2 } from "lucide-react";
 interface GoalBoxProps {
   onResult: (response: GoalApiResponse) => void;
   currentConfig?: GoalConfig;
+  onLoadingChange?: (loading: boolean) => void;
 }
 
-export default function GoalBox({ onResult, currentConfig }: GoalBoxProps) {
+export default function GoalBox({ onResult, currentConfig, onLoadingChange }: GoalBoxProps) {
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -21,6 +22,7 @@ export default function GoalBox({ onResult, currentConfig }: GoalBoxProps) {
     if (!prompt.trim()) return;
 
     setLoading(true);
+    onLoadingChange?.(true);
     setError(null);
     setSummary(null);
     setQuestion(null);
@@ -56,6 +58,7 @@ export default function GoalBox({ onResult, currentConfig }: GoalBoxProps) {
       setError("Failed to process your goal. Please use the guided form below.");
     } finally {
       setLoading(false);
+      onLoadingChange?.(false);
     }
   };
 
@@ -75,7 +78,11 @@ export default function GoalBox({ onResult, currentConfig }: GoalBoxProps) {
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="relative">
           <MessageSquare className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
+          <label htmlFor="goal-prompt" className="sr-only">
+            Describe your expansion goal
+          </label>
           <textarea
+            id="goal-prompt"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder='e.g., "We are a Lagos fintech looking to expand SME lending in West Africa with low climate risk"'
@@ -108,7 +115,7 @@ export default function GoalBox({ onResult, currentConfig }: GoalBoxProps) {
       </form>
 
       {error && (
-        <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-2">
+        <div role="status" className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-2">
           <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
           <p className="text-sm text-amber-800">{error}</p>
         </div>

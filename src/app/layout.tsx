@@ -1,10 +1,28 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteTitle = "InclusiFin — Market Screening for Financial Inclusion";
+const siteDescription =
+  "AI-powered market-screening and expansion decision-support tool for banks, fintech lenders, and impact investors. Identifies underserved markets for financial inclusion and sustainable finance expansion.";
+
 export const metadata: Metadata = {
-  title: "InclusiFin — Market Screening for Financial Inclusion",
-  description:
-    "AI-powered market-screening and expansion decision-support tool for banks, fintech lenders, and impact investors. Identifies underserved markets for financial inclusion and sustainable finance expansion.",
+  // Set NEXT_PUBLIC_SITE_URL in production so share-card URLs are absolute.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "InclusiFin",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({
@@ -27,7 +45,7 @@ export default function RootLayout({
                   Inclusi<span className="text-emerald-600">Fin</span>
                 </span>
               </a>
-              <nav className="flex items-center gap-6">
+              <nav className="flex items-center gap-4 sm:gap-6">
                 <a
                   href="/"
                   className="text-sm text-gray-600 hover:text-gray-900 transition-colors"

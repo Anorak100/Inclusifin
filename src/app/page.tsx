@@ -14,6 +14,7 @@ import countriesData from "@/data/countries.json";
 export default function HomePage() {
   const countries = countriesData as CountryRecord[];
   const [config, setConfig] = useState<GoalConfig>(DEFAULT_GOAL_CONFIG);
+  const [analyzing, setAnalyzing] = useState(false);
 
   const markets: ScoredMarket[] = useMemo(
     () => rankMarkets(countries, config),
@@ -63,13 +64,17 @@ export default function HomePage() {
 
       {/* Two-column: Goal Box + Guided Form */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <GoalBox onResult={handleGoalResult} currentConfig={config} />
+        <GoalBox
+          onResult={handleGoalResult}
+          currentConfig={config}
+          onLoadingChange={setAnalyzing}
+        />
         <GuidedGoalForm config={config} onChange={handleFormChange} />
       </div>
 
       {/* Market ranking */}
       <div className="mb-8">
-        <MarketRankingTable markets={markets} />
+        <MarketRankingTable markets={markets} loading={analyzing} />
       </div>
 
       {/* Limits banner */}

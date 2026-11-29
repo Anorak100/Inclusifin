@@ -7,12 +7,13 @@ import Link from "next/link";
 
 interface MarketRankingTableProps {
   markets: ScoredMarket[];
+  loading?: boolean;
 }
 
 type SortKey = "rank" | "totalScore" | "gapScore" | "greenScore" | "borrowerGap";
 type SortDir = "asc" | "desc";
 
-export default function MarketRankingTable({ markets }: MarketRankingTableProps) {
+export default function MarketRankingTable({ markets, loading = false }: MarketRankingTableProps) {
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
 
@@ -54,7 +55,12 @@ export default function MarketRankingTable({ markets }: MarketRankingTableProps)
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <div
+      className={`bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden transition-opacity ${
+        loading ? "opacity-60" : ""
+      }`}
+      aria-busy={loading}
+    >
       <div className="px-6 py-4 border-b border-gray-100">
         <h2 className="text-lg font-semibold text-gray-900">
           Market Opportunity Ranking
@@ -142,6 +148,7 @@ export default function MarketRankingTable({ markets }: MarketRankingTableProps)
                 <td className="px-4 py-3">
                   <Link
                     href={`/country/${m.iso3}`}
+                    aria-label={`View ${m.country} details`}
                     className="text-blue-600 hover:text-blue-800 transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
