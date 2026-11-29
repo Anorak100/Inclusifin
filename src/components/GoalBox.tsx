@@ -1,18 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import type { GoalApiResponse } from "@/lib/types";
+import type { GoalApiResponse, GoalConfig } from "@/lib/types";
 import { MessageSquare, Sparkles, AlertCircle, Loader2 } from "lucide-react";
 
 interface GoalBoxProps {
   onResult: (response: GoalApiResponse) => void;
+  currentConfig?: GoalConfig;
 }
 
-export default function GoalBox({ onResult }: GoalBoxProps) {
+export default function GoalBox({ onResult, currentConfig }: GoalBoxProps) {
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
+  const [question, setQuestion] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,22 +23,32 @@ export default function GoalBox({ onResult }: GoalBoxProps) {
     setLoading(true);
     setError(null);
     setSummary(null);
+    setQuestion(null);
 
     try {
       const res = await fetch("/api/goal", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: prompt.trim() }),
+        body: JSON.stringify({ prompt: prompt.trim(), currentConfig }),
       });
 
-      const data: GoalApiResponse = await res.json();
+      const data: GoalApiResponse & { error?: string } = await res.json();
 
-      if (data.fallback) {
+      if (!res.ok || !data.config) {
+        setError(data.error ?? "Failed to process your goal. Please use the guided form below.");
+        return;
+      }
+
+      if (data.fallback || data.outOfScope || data.message) {
         setError(data.message ?? "AI assistant unavailable; using guided form settings.");
       }
 
       if (data.summary) {
         setSummary(data.summary);
+      }
+
+      if (data.clarifyingQuestion) {
+        setQuestion(data.clarifyingQuestion);
       }
 
       onResult(data);
@@ -99,6 +111,12 @@ export default function GoalBox({ onResult }: GoalBoxProps) {
         <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-2">
           <AlertCircle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
           <p className="text-sm text-amber-800">{error}</p>
+        </div>
+      )}
+
+      {question && (
+        <div className="mt-4 p-3 bg-gray-50 border border-gray-200 rounded-lg">
+          <p className="text-sm text-gray-800">{question}</p>
         </div>
       )}
 
