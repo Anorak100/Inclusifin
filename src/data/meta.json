@@ -1,0 +1,27 @@
+{
+ "benchmark_model": "Ensemble (linear + boosting)",
+ "r2_unseen_countries": 0.693,
+ "error_bands_as_factors": {
+  "50%": 1.57,
+  "80%": 2.58,
+  "90%": 4.1
+ },
+ "tier_rules": {
+  "strong": "beyond the 90% band",
+  "clear": "beyond the 80% band",
+  "possible": "beyond the 50% band (not proof)",
+  "within_range": "inside the 50% band"
+ },
+ "tier_counts": {
+  "clear|ahead_of_peers": 4,
+  "clear|below_peers": 6,
+  "possible|ahead_of_peers": 11,
+  "possible|below_peers": 15,
+  "strong|ahead_of_peers": 3,
+  "strong|below_peers": 3,
+  "within_range|ahead_of_peers": 35,
+  "within_range|below_peers": 26
+ },
+ "countries_with_borrower_data": 103,
+ "backtest_note": "Headroom did not predict later growth beyond the catch-up effect (low starting level). It is a benchmark, not a forecast."
+}
