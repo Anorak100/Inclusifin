@@ -87,8 +87,13 @@ export function validateGoalConfig(
   );
 
   // Clamp optional maxClimateRisk
-  if (config.maxClimateRisk !== undefined) {
+  if (
+    typeof config.maxClimateRisk === "number" &&
+    Number.isFinite(config.maxClimateRisk)
+  ) {
     config.maxClimateRisk = clamp(config.maxClimateRisk, 0, 10);
+  } else {
+    delete config.maxClimateRisk;
   }
 
   // Clamp minDataYears

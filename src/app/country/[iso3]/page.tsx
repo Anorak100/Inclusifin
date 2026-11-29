@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { Suspense } from "react";
 import type { CountryRecord } from "@/lib/types";
 import countriesData from "@/data/countries.json";
 import modelMetaData from "@/data/model_meta.json";
@@ -19,7 +20,61 @@ interface CountryPageProps {
   params: Promise<{ iso3: string }>;
 }
 
-export default async function CountryPage({ params }: CountryPageProps) {
+export default function CountryPage({ params }: CountryPageProps) {
+  return (
+    <Suspense fallback={<CountryPageSkeleton />}>
+      <CountryPageContent params={params} />
+    </Suspense>
+  );
+}
+
+function CountryPageSkeleton() {
+  return (
+    <div
+      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+      aria-busy="true"
+      aria-label="Loading country details"
+    >
+      <div className="animate-pulse space-y-6">
+        <div className="h-5 w-48 rounded bg-gray-200" />
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="h-7 w-56 rounded bg-gray-200 mb-4" />
+          <div className="flex gap-3">
+            <div className="h-4 w-28 rounded bg-gray-200" />
+            <div className="h-4 w-32 rounded bg-gray-200" />
+            <div className="h-4 w-16 rounded bg-gray-200" />
+          </div>
+        </div>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="h-5 w-72 rounded bg-gray-200 mb-2" />
+          <div className="h-4 w-64 rounded bg-gray-100 mb-5" />
+          <div className="h-64 rounded bg-gray-100" />
+        </div>
+        <div className="h-16 rounded-xl bg-indigo-50 border border-indigo-100" />
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="h-5 w-56 rounded bg-gray-200 mb-2" />
+          <div className="h-4 w-72 rounded bg-gray-100 mb-5" />
+          <div className="h-72 rounded bg-gray-100" />
+        </div>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="h-5 w-64 rounded bg-gray-200 mb-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {Array.from({ length: 4 }, (_, index) => (
+              <div key={index} className="h-12 rounded bg-gray-100" />
+            ))}
+          </div>
+        </div>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <div className="h-5 w-48 rounded bg-gray-200 mb-5" />
+          <div className="h-40 rounded bg-gray-100" />
+        </div>
+        <div className="h-40 rounded-xl bg-amber-50 border border-amber-100" />
+      </div>
+    </div>
+  );
+}
+
+async function CountryPageContent({ params }: CountryPageProps) {
   const { iso3 } = await params;
   const country = countries.find(
     (c) => c.iso3.toLowerCase() === iso3.toLowerCase()

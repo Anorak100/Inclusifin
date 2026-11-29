@@ -126,5 +126,6 @@ export interface GoalApiResponse {
   clarifyingQuestion?: string;
   outOfScope?: boolean;
   fallback?: boolean;
+  rateLimited?: boolean;
   message?: string;
 }
