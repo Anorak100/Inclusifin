@@ -1,52 +1,95 @@
-"use client";
-
 import { AlertTriangle, Info } from "lucide-react";
+import type { ReactNode } from "react";
+import countriesData from "@/data/countries.json";
+import metaData from "@/data/meta.json";
+import sliderModelData from "@/data/slider_model.json";
+import type { CountryRecord } from "@/lib/types";
+
+const countries = countriesData as CountryRecord[];
+const westAfricaCount = countries.filter((country) => country.west_africa).length;
 
 export default function LimitsBanner() {
   return (
-    <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
-      <div className="flex items-center gap-2 mb-3">
-        <AlertTriangle className="w-5 h-5 text-amber-600" />
-        <h3 className="text-sm font-semibold text-amber-900">
-          Data Scope & Limitations
-        </h3>
-      </div>
-      <div className="space-y-2 text-xs text-amber-800">
-        <div className="flex items-start gap-2">
-          <Info className="w-3 h-3 mt-0.5 shrink-0 text-amber-600" />
-          <p>
-            <strong>Accounts ≠ People:</strong> IMF FAS measures
-            provider-reported accounts per 1,000 adults, not unique individuals.
-            One adult can hold multiple accounts.
+    <aside
+      aria-labelledby="limits-heading"
+      className="overflow-hidden rounded-[1.75rem] border border-brand-gold/45 bg-[#fff9e8]"
+    >
+      <div className="flex items-start gap-4 border-b border-brand-gold/35 px-5 py-5 sm:px-7">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold/50 text-brand-plum">
+          <AlertTriangle aria-hidden="true" className="h-5 w-5" />
+        </span>
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-plum/55">
+            Read before acting
           </p>
-        </div>
-        <div className="flex items-start gap-2">
-          <Info className="w-3 h-3 mt-0.5 shrink-0 text-amber-600" />
-          <p>
-            <strong>Country-Level Granularity:</strong> Models operate at the
-            sovereign country-year level (190 countries, 2004–2024). They
-            screen <em>where</em> to investigate expansion, not individual
-            borrower creditworthiness.
-          </p>
-        </div>
-        <div className="flex items-start gap-2">
-          <Info className="w-3 h-3 mt-0.5 shrink-0 text-amber-600" />
-          <p>
-            <strong>Opportunity Gap:</strong> gap = predicted − actual
-            indicates borrower penetration below what similar economic, digital,
-            and climate indicators predict — it can reflect regulatory barriers
-            or non-bank/mobile-money substitution (e.g., Kenya), not guaranteed
-            unmet demand.
-          </p>
-        </div>
-        <div className="flex items-start gap-2">
-          <Info className="w-3 h-3 mt-0.5 shrink-0 text-amber-600" />
-          <p>
-            <strong>What-If Sliders:</strong> Reflect model-learned statistical
-            associations, not causal treatment effects.
-          </p>
+          <h2
+            id="limits-heading"
+            className="mt-1 text-lg font-bold text-brand-plum"
+          >
+            What this first screen can—and can’t—tell you
+          </h2>
         </div>
       </div>
-    </div>
+
+      <ul className="grid gap-x-8 gap-y-5 px-5 py-5 text-sm leading-6 text-brand-plum/75 sm:grid-cols-2 sm:px-7 sm:py-6">
+        <Limitation>
+          <strong className="text-brand-plum">Accounts aren’t people.</strong>{" "}
+          Borrower data counts reported accounts per 1,000 adults; one person
+          may have multiple accounts.
+        </Limitation>
+        <Limitation>
+          <strong className="text-brand-plum">
+            A benchmark isn’t evidence of future growth.
+          </strong>{" "}
+          The scenario model’s typical error is about{" "}
+          {sliderModelData.typical_model_error_pct}%. Headroom did not predict
+          later growth beyond the catch-up effect.
+        </Limitation>
+        <Limitation>
+          <strong className="text-brand-plum">Coverage is uneven.</strong>{" "}
+          Borrower data is available for {metaData.countries_with_borrower_data}{" "}
+          countries; this shortlist currently includes {countries.length}, with{" "}
+          {westAfricaCount} in West Africa.
+        </Limitation>
+        <Limitation>
+          <strong className="text-brand-plum">Country-level only.</strong>{" "}
+          Results don’t assess individual customers, competitors, regulations,
+          currency risk, or local operating conditions.
+        </Limitation>
+        <Limitation>
+          <strong className="text-brand-plum">Climate data needs context.</strong>{" "}
+          Renewable energy share includes traditional fuels and should not be
+          read as a clean-energy measure on its own.
+        </Limitation>
+        <Limitation>
+          <strong className="text-brand-plum">Associations aren’t causes.</strong>{" "}
+          Country-level patterns and climate-weighted scores can guide
+          investigation, not prove why results differ.
+        </Limitation>
+      </ul>
+
+      <div className="flex items-start gap-2 border-t border-brand-gold/35 bg-white/45 px-5 py-4 text-xs leading-5 text-brand-plum/65 sm:px-7">
+        <Info
+          aria-hidden="true"
+          className="mt-0.5 h-4 w-4 shrink-0 text-brand-violet"
+        />
+        <p>
+          Use InclusiFin to prioritize questions for local research—not as a
+          substitute for due diligence or an investment recommendation.
+        </p>
+      </div>
+    </aside>
+  );
+}
+
+function Limitation({ children }: { children: ReactNode }) {
+  return (
+    <li className="flex items-start gap-3">
+      <span
+        aria-hidden="true"
+        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-coral"
+      />
+      <p>{children}</p>
+    </li>
   );
 }

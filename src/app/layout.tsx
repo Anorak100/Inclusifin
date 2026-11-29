@@ -1,69 +1,125 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "InclusiFin — Market Screening for Financial Inclusion",
+  title: "InclusiFin — Financial inclusion market screening",
   description:
-    "AI-powered market-screening and expansion decision-support tool for banks, fintech lenders, and impact investors. Identifies underserved markets for financial inclusion and sustainable finance expansion.",
+    "Screen financial inclusion markets with transparent country-level benchmarks, evidence tiers, and climate context.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en">
-      <body className="bg-gray-50 text-gray-900 antialiased min-h-screen flex flex-col">
-        {/* Header */}
-        <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16">
-              <Link href="/" className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-blue-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">IF</span>
-                </div>
-                <span className="text-xl font-bold text-gray-900">
-                  Inclusi<span className="text-emerald-600">Fin</span>
-                </span>
+      <body className="flex min-h-screen flex-col text-brand-plum">
+        <header className="sticky top-0 z-50 border-b border-brand-violet/10 bg-brand-lavender/95 backdrop-blur-xl">
+          <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <Link href="/" aria-label="InclusiFin home" className="shrink-0">
+              <Image
+                src="/inclusifin-lockup.svg"
+                alt="InclusiFin"
+                width={404}
+                height={74}
+                unoptimized
+                className="h-6 w-auto sm:h-10"
+              />
+            </Link>
+            <nav
+              aria-label="Primary navigation"
+              className="flex items-center gap-0"
+            >
+              <Link
+                href="/"
+                className="whitespace-nowrap rounded-full px-1.5 py-2 text-[10px] font-semibold text-brand-plum/75 transition hover:bg-white hover:text-brand-violet sm:px-4 sm:text-sm"
+              >
+                Shortlist
               </Link>
-              <nav className="flex items-center gap-6">
-                <Link
-                  href="/"
-                  className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
-                >
-                  Market Scorecard
-                </Link>
-                <Link
-                  href="/methodology"
-                  className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
-                >
-                  Methodology
-                </Link>
-              </nav>
-            </div>
+              <Link
+                href="/methodology"
+                className="whitespace-nowrap rounded-full px-1.5 py-2 text-[10px] font-semibold text-brand-plum/75 transition hover:bg-white hover:text-brand-violet sm:px-4 sm:text-sm"
+              >
+                How it works
+              </Link>
+            </nav>
           </div>
         </header>
 
-        {/* Main content */}
         <main className="flex-1">{children}</main>
 
-        {/* Epistemic disclaimer footer */}
-        <footer className="bg-gray-900 text-gray-400 py-6 mt-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <p className="text-xs mb-1">
-                <strong className="text-gray-300">InclusiFin</strong> —
-                10Alytics Global Hackathon 2026 · Finance Track
-              </p>
-              <p className="text-xs max-w-2xl mx-auto">
-                This tool screens country-level market opportunities using
-                statistical models on IMF FAS, WEO, and World Bank WDI data.
-                Opportunity gaps are associational benchmarks, not causal
-                forecasts. Accounts per 1,000 adults ≠ unique individuals.
-                Always conduct local due diligence before market-entry decisions.
-              </p>
+        <footer className="relative mt-20 overflow-hidden bg-brand-plum text-white">
+          <div
+            aria-hidden="true"
+            className="absolute -right-32 -top-40 h-96 w-96 rounded-full bg-brand-violet/35 blur-3xl"
+          />
+          <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+            <div className="grid gap-10 md:grid-cols-[1.2fr_0.7fr_1.35fr] md:gap-12">
+              <div>
+                <Link
+                  href="/"
+                  aria-label="InclusiFin home"
+                  className="inline-flex rounded-xl bg-brand-lavender px-3 py-2"
+                >
+                  <Image
+                    src="/inclusifin-lockup.svg"
+                    alt="InclusiFin"
+                    width={404}
+                    height={74}
+                    unoptimized
+                    className="h-8 w-auto"
+                  />
+                </Link>
+                <p className="mt-4 max-w-xs text-sm leading-6 text-white/70">
+                  Country-level market screening for financial inclusion
+                  research.
+                </p>
+              </div>
+
+              <nav aria-label="Footer navigation">
+                <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">
+                  Explore
+                </h2>
+                <ul className="mt-4 space-y-3 text-sm text-white/75">
+                  <li>
+                    <Link
+                      href="/"
+                      className="transition-colors hover:text-white"
+                    >
+                      Market shortlist
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/methodology"
+                      className="transition-colors hover:text-white"
+                    >
+                      Methodology & limits
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+
+              <div>
+                <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">
+                  Important context
+                </h2>
+                <p className="mt-4 max-w-xl text-sm leading-6 text-white/70">
+                  Headroom is a peer benchmark, not evidence of future growth.
+                  Borrowers per 1,000 adults are reported accounts, not unique
+                  people. Use results as a first screen and validate with local
+                  due diligence.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+              <p>InclusiFin · Financial inclusion market screening</p>
+              <p>Country-level research only · Not investment advice</p>
             </div>
           </div>
         </footer>

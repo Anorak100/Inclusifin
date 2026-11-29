@@ -23,5 +23,5 @@
   "within_range|below_peers": 26
  },
  "countries_with_borrower_data": 103,
- "backtest_note": "Headroom did not predict later growth beyond the catch-up effect (low starting level). It is a benchmark, not a forecast."
+ "backtest_note": "Headroom did not predict later growth beyond the catch-up effect (low starting level). Treat it as a benchmark, not evidence that growth will follow."
 }

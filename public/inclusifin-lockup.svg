@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="74" viewBox="0 0 404 74" fill="none">
+  <title>InclusiFin</title>
+  <circle cx="38" cy="37" r="30" fill="#5B2EE0"/>
+  <circle cx="66" cy="37" r="30" fill="#FF6F59"/>
+  <path d="M52 10.5A30 30 0 0 1 52 63.5 30 30 0 0 1 52 10.5Z" fill="#FFD166"/>
+  <text x="118" y="59" fill="#1E1147" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" letter-spacing="-3.2">inclusi<tspan fill="#5B2EE0">Fin</tspan></text>
+</svg>

@@ -1,99 +1,116 @@
-"use client";
-
 import type { CountryRecord } from "@/lib/types";
-import {
-  BarChart,
-  Bar,
-  Cell,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
 
 interface CountryChartsProps {
   country: CountryRecord;
 }
 
-export default function CountryCharts({ country }: CountryChartsProps) {
-  const borrowerData = country.borrower
-    ? [
-        {
-          label: "Actual",
-          value: country.borrower.actual,
-          fill: "#3b82f6",
-        },
-        {
-          label: "Predicted",
-          value: country.borrower.predicted,
-          fill: "#10b981",
-        },
-      ]
-    : [];
+const numberFormat = new Intl.NumberFormat("en", {
+  maximumFractionDigits: 0,
+});
 
-  const gapValue = country.borrower?.gap ?? 0;
-  const gapColor = gapValue > 0 ? "#f59e0b" : "#6366f1";
-  const gapLabel = gapValue > 0 ? "Under-penetrated" : "Over-penetrated";
+export default function CountryCharts({ country }: CountryChartsProps) {
+  const scaleMax = Math.max(country.actual, country.range_high, 1) * 1.1;
+  const rangeStart = (country.range_low / scaleMax) * 100;
+  const rangeWidth =
+    ((country.range_high - country.range_low) / scaleMax) * 100;
+  const actualPosition = Math.min((country.actual / scaleMax) * 100, 100);
+  const axisMidpoint = Math.round(scaleMax / 2);
 
   return (
-    <div className="space-y-6">
-      {/* Actual vs Predicted */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h3 className="text-base font-semibold text-gray-900 mb-1">
-          Borrower Penetration: Actual vs. Model-Predicted
-        </h3>
-        <p className="text-xs text-gray-500 mb-4">
-          Borrowers per 1,000 adults (mean over {country.borrower?.nYears ?? "N/A"}{" "}
-          years of data)
+    <section
+      aria-labelledby="benchmark-chart-heading"
+      className="rounded-[1.75rem] border border-brand-violet/10 bg-white p-6 shadow-sm sm:p-8"
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">
+            Benchmark view
+          </p>
+          <h2
+            id="benchmark-chart-heading"
+            className="mt-1 text-xl font-bold tracking-tight text-brand-plum"
+          >
+            Borrowing penetration
+          </h2>
+          <p className="mt-1 text-sm text-brand-plum/60">
+            Accounts per 1,000 adults · based on {country.n_years} years of
+            country data
+          </p>
+        </div>
+        <p className="text-xs font-medium text-brand-plum/55">
+          The typical range is a benchmark, not a target.
         </p>
-        <div className="h-64">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={borrowerData} barCategoryGap="30%">
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-              <XAxis dataKey="label" tick={{ fontSize: 13 }} />
-              <YAxis
-                tick={{ fontSize: 12 }}
-                label={{
-                  value: "per 1,000 adults",
-                  angle: -90,
-                  position: "insideLeft",
-                  style: { fontSize: 11, fill: "#9ca3af" },
-                }}
-              />
-              <Tooltip
-                formatter={(val) => [Number(val).toFixed(1), "Borrowers"]}
-              />
-              <Bar dataKey="value" radius={[6, 6, 0, 0]}>
-                {borrowerData.map((entry, index) => (
-                  <Cell key={index} fill={entry.fill} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+      </div>
+
+      <div className="mt-8">
+        <div className="mb-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-brand-plum/70">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-brand-plum" />
+            Actual
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="h-2.5 w-5 rounded-full bg-brand-violet" />
+            Typical range
+          </span>
+        </div>
+
+        <div
+          role="img"
+          aria-label={`Actual: ${country.actual.toFixed(1)} accounts per 1,000 adults. Typical range: ${numberFormat.format(Math.round(country.range_low))} to ${numberFormat.format(Math.round(country.range_high))} accounts per 1,000 adults.`}
+          className="relative h-16"
+        >
+          <div className="absolute inset-x-0 top-7 h-2 rounded-full bg-brand-lavender" />
+          <div
+            className="absolute top-6 h-4 rounded-full bg-brand-violet/80"
+            style={{
+              left: `${rangeStart}%`,
+              width: `${Math.max(rangeWidth, 1)}%`,
+            }}
+          />
+          <div
+            className="absolute top-4 h-8 w-1 -translate-x-1/2 rounded-full bg-brand-plum ring-4 ring-white"
+            style={{ left: `${actualPosition}%` }}
+          />
+        </div>
+
+        <div className="flex justify-between border-t border-brand-plum/10 pt-2 text-[11px] tabular-nums text-brand-plum/45">
+          <span>0</span>
+          <span>{numberFormat.format(axisMidpoint)}</span>
+          <span>{numberFormat.format(Math.round(scaleMax))}</span>
         </div>
       </div>
 
-      {/* Gap indicator */}
-      <div
-        className="rounded-xl border p-4 flex items-center justify-between"
-        style={{
-          backgroundColor: gapValue > 0 ? "#fffbeb" : "#eef2ff",
-          borderColor: gapValue > 0 ? "#fde68a" : "#c7d2fe",
-        }}
-      >
-        <div>
-          <p className="text-sm font-medium text-gray-900">Opportunity Gap</p>
-          <p className="text-xs text-gray-600">{gapLabel}</p>
+      <div className="mt-7 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl bg-brand-lavender/65 p-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-plum/55">
+            Actual
+          </p>
+          <p className="mt-1 text-lg font-bold tabular-nums text-brand-plum">
+            {country.actual.toFixed(1)}
+          </p>
+          <p className="text-[11px] text-brand-plum/50">per 1,000 adults</p>
         </div>
-        <div
-          className="text-2xl font-bold"
-          style={{ color: gapColor }}
-        >
-          {gapValue > 0 ? "+" : ""}
-          {gapValue.toFixed(1)}
+        <div className="rounded-2xl bg-brand-lavender/65 p-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-plum/55">
+            Typical range
+          </p>
+          <p className="mt-1 text-lg font-bold tabular-nums text-brand-plum">
+            {numberFormat.format(Math.round(country.range_low))}–
+            {numberFormat.format(Math.round(country.range_high))}
+          </p>
+          <p className="text-[11px] text-brand-plum/50">per 1,000 adults</p>
+        </div>
+        <div className="rounded-2xl bg-brand-lavender/65 p-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-plum/55">
+            Headroom vs peers
+          </p>
+          <p className="mt-1 text-lg font-bold tabular-nums text-brand-violet">
+            {country.headroom > 0 ? "+" : ""}
+            {numberFormat.format(Math.round(country.headroom))}
+          </p>
+          <p className="text-[11px] text-brand-plum/50">per 1,000 adults</p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
