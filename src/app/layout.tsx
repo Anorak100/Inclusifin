@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-gray-50 text-gray-900 antialiased min-h-screen flex flex-col">
+      <body className="bg-gray-50 text-ink antialiased min-h-screen flex flex-col">
         {/* Header */}
         <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,13 +51,13 @@ export default function RootLayout({
               <nav className="flex items-center gap-4 sm:gap-6">
                 <a
                   href="/"
-                  className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-600 hover:text-ink transition-colors"
                 >
                   Market Scorecard
                 </a>
                 <a
                   href="/methodology"
-                  className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-600 hover:text-ink transition-colors"
                 >
                   Methodology
                 </a>
@@ -70,11 +70,11 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
 
         {/* Epistemic disclaimer footer */}
-        <footer className="bg-gray-900 text-gray-400 py-6 mt-12">
+        <footer className="bg-ink text-gray-300 py-6 mt-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <p className="text-xs mb-1">
-                <strong className="text-gray-300">InclusiFin</strong> —
+                <strong className="text-white">InclusiFin</strong> —
                 10Alytics Global Hackathon 2026 · Finance Track
               </p>
               <p className="text-xs max-w-2xl mx-auto">

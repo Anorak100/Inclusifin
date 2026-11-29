@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import type { GoalConfig, GoalPreset } from "@/lib/types";
 import { validateGoalConfig, DEFAULT_GOAL_CONFIG, VALID_REGIONS, VALID_INCOME_GROUPS } from "@/lib/validation";
 import { getPresetDefaults } from "@/lib/scoring";
-import { SlidersHorizontal } from "lucide-react";
 
 interface GuidedGoalFormProps {
   config: GoalConfig;
@@ -50,17 +49,14 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-      <div className="flex items-center gap-2 mb-4">
-        <SlidersHorizontal className="w-5 h-5 text-emerald-600" />
-        <h2 className="text-lg font-semibold text-gray-900">
-          Guided Goal Settings
-        </h2>
-      </div>
+    <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <h2 className="text-lg font-bold text-ink mb-4">
+        Guided Goal Settings
+      </h2>
 
       {/* Preset selector */}
       <div className="mb-5">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm text-gray-700 mb-2">
           Goal Preset
         </label>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
@@ -68,10 +64,10 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
             <button
               key={preset}
               onClick={() => handlePresetChange(preset)}
-              className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors ${
+              className={`px-3 py-2 text-xs rounded-lg border transition-colors ${
                 localConfig.preset === preset
-                  ? "bg-emerald-50 border-emerald-300 text-emerald-800"
-                  : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
+                  ? "bg-white border-brand text-brand ring-1 ring-brand"
+                  : "bg-white border-gray-300 text-gray-600 hover:border-gray-500"
               }`}
             >
               {PRESET_LABELS[preset]}
@@ -82,13 +78,13 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
 
       {/* Region selector */}
       <div className="mb-5">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm text-gray-700 mb-2">
           Region
         </label>
         <select
           value={localConfig.region}
           onChange={(e) => update({ region: e.target.value })}
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-800 focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-800 focus:ring-2 focus:ring-brand focus:border-transparent"
         >
           {VALID_REGIONS.map((r) => (
             <option key={r} value={r}>
@@ -100,7 +96,7 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
 
       {/* Income groups */}
       <div className="mb-5">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm text-gray-700 mb-2">
           Income Groups
         </label>
         <div className="flex flex-wrap gap-2">
@@ -108,10 +104,10 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
             <button
               key={group}
               onClick={() => handleIncomeToggle(group)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${
+              className={`px-3 py-1.5 text-xs rounded-full border transition-colors ${
                 localConfig.incomeGroups.includes(group)
-                  ? "bg-emerald-50 border-emerald-300 text-emerald-800"
-                  : "bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100"
+                  ? "bg-white border-brand text-brand ring-1 ring-brand"
+                  : "bg-white border-gray-300 text-gray-600 hover:border-gray-500"
               }`}
             >
               {group}
@@ -123,9 +119,9 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
       {/* Weights */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm text-gray-700 mb-1">
             Access Gap Weight:{" "}
-            <span className="text-emerald-600">
+            <span className="text-brand">
               {(localConfig.accessGapWeight * 100).toFixed(0)}%
             </span>
           </label>
@@ -137,13 +133,13 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
             onChange={(e) =>
               update({ accessGapWeight: parseInt(e.target.value) / 100 })
             }
-            className="w-full accent-emerald-600"
+            className="w-full accent-brand"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="block text-sm text-gray-700 mb-1">
             Climate Weight:{" "}
-            <span className="text-emerald-600">
+            <span className="text-brand">
               {(localConfig.climateWeight * 100).toFixed(0)}%
             </span>
           </label>
@@ -155,16 +151,16 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
             onChange={(e) =>
               update({ climateWeight: parseInt(e.target.value) / 100 })
             }
-            className="w-full accent-emerald-600"
+            className="w-full accent-brand"
           />
         </div>
       </div>
 
       {/* Min data years */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="block text-sm text-gray-700 mb-1">
           Minimum Data Years:{" "}
-          <span className="text-emerald-600">{localConfig.minDataYears}</span>
+          <span className="text-brand">{localConfig.minDataYears}</span>
         </label>
         <input
           type="range"
@@ -174,7 +170,7 @@ export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps
           onChange={(e) =>
             update({ minDataYears: parseInt(e.target.value) })
           }
-          className="w-full accent-emerald-600"
+          className="w-full accent-brand"
         />
       </div>
     </div>

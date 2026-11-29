@@ -40,8 +40,8 @@ export default function DriverBreakdown({
     .sort((a, b) => b.importance - a.importance);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-      <h3 className="text-base font-semibold text-gray-900 mb-1">
+    <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <h3 className="text-lg font-bold text-ink mb-1">
         Model Feature Importance
       </h3>
       <p className="text-xs text-gray-500 mb-4">
@@ -50,14 +50,14 @@ export default function DriverBreakdown({
       <div className="h-72">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ left: 120 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-gray-100)" />
             <XAxis
               type="number"
               tick={{ fontSize: 12 }}
               label={{
                 value: "Importance %",
                 position: "bottom",
-                style: { fontSize: 11, fill: "#9ca3af" },
+                style: { fontSize: 11, fill: "var(--color-gray-500)" },
               }}
             />
             <YAxis
@@ -71,7 +71,7 @@ export default function DriverBreakdown({
             />
             <Bar
               dataKey="importance"
-              fill="#6366f1"
+              fill="var(--color-brand)"
               radius={[0, 4, 4, 0]}
               barSize={18}
             />
