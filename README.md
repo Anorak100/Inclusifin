@@ -4,7 +4,7 @@
 
 > Built for the **10Alytics Global Hackathon 2026 — Finance Track**
 
-InclusiFin is a market-screening and expansion decision-support web application for banks, fintech lenders, and impact investors. It identifies emerging markets where formal financial access is below what economic, digital, and climate indicators predict — and ranks them by a transparent Sustainable Inclusion Score.
+InclusiFin is a country-level research screening tool for banks, fintech lenders, and impact investors. It compares observed borrower accounts with peer benchmarks and groups markets into evidence tiers to help teams decide what to research next. These comparisons are not evidence of future growth and do not recommend where to invest.
 
 ## 🚀 Quick Start
 
@@ -59,10 +59,12 @@ inclusifin/
 
 ## ⚠️ Limitations
 
-- **Accounts ≠ People:** IMF FAS measures accounts per 1,000 adults, not unique individuals.
-- **Country-Level Granularity:** Models screen *where* to investigate, not individual creditworthiness.
-- **Associational, Not Causal:** Opportunity gaps and what-if simulations are statistical benchmarks, not treatment effects.
-- **Data Coverage:** 190 countries, 2004–2024. Some countries have sparse coverage (< 3 years).
+- **Accounts ≠ People:** Borrower data counts reported accounts per 1,000 adults, not unique individuals.
+- **Benchmark, Not Growth Signal:** Headroom did not predict later growth beyond the catch-up effect from low starting levels in the backtest.
+- **Large Scenario Error:** About half of what-if estimates miss by more than ~57%. Scenarios describe cross-country patterns, not causes or expected real-world outcomes.
+- **Possible Is Not Proof:** The possible tier begins beyond the 50% error band; chance alone can reach that threshold about half the time.
+- **Uneven Coverage:** Borrower data covers 103 countries from 2019–2024; only 9 are in West Africa. Coverage and number of years vary by country.
+- **Country-Level Granularity:** Results do not assess individual customers, competitors, regulation, currency risk, or local operating conditions.
 
 ## 🏗️ Tech Stack
 

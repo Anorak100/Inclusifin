@@ -194,8 +194,8 @@ export default function MethodologyPage() {
             label="Benchmark model R² · unseen countries"
           />
           <DataStat
-            value={`${sliderModelData.typical_model_error_pct}%`}
-            label="Typical error · scenario model"
+            value={`~${sliderModelData.typical_model_error_pct}%`}
+            label="What-if error; about half of estimates miss by more"
           />
         </div>
 

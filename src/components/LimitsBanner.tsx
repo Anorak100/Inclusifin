@@ -26,7 +26,7 @@ export default function LimitsBanner() {
             id="limits-heading"
             className="mt-1 text-lg font-bold text-brand-plum"
           >
-            What this first screen can—and can’t—tell you
+            Limits of this first screen
           </h2>
         </div>
       </div>
@@ -38,12 +38,22 @@ export default function LimitsBanner() {
           may have multiple accounts.
         </Limitation>
         <Limitation>
-          <strong className="text-brand-plum">
-            A benchmark isn’t evidence of future growth.
-          </strong>{" "}
-          The scenario model’s typical error is about{" "}
-          {sliderModelData.typical_model_error_pct}%. Headroom did not predict
-          later growth beyond the catch-up effect.
+          <strong className="text-brand-plum">A benchmark is not a growth signal.</strong>{" "}
+          Headroom did not predict later growth beyond the catch-up effect seen
+          from low starting levels. Use it to guide research, not as evidence
+          that growth will follow.
+        </Limitation>
+        <Limitation>
+          <strong className="text-brand-plum">Scenario estimates have large error.</strong>{" "}
+          About half of estimates miss by more than{" "}
+          ~{sliderModelData.typical_model_error_pct}%. This error applies to the
+          what-if scenario model; benchmark ranges and evidence tiers are
+          separate.
+        </Limitation>
+        <Limitation>
+          <strong className="text-brand-plum">“Possible” is not proof.</strong>{" "}
+          That tier starts beyond the 50% error band, a threshold chance alone
+          can reach about half the time.
         </Limitation>
         <Limitation>
           <strong className="text-brand-plum">Coverage is uneven.</strong>{" "}

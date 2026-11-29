@@ -20,14 +20,12 @@ export default function NigeriaCaseStudyCard({
             </span>
           </div>
           <h3 className="text-lg font-bold text-gray-900 mb-1">
-            Nigeria & West Africa SME Lending Expansion
+            Nigeria benchmark and West Africa shortlist
           </h3>
           <p className="text-sm text-gray-600 max-w-xl">
-            Nigeria shows a borrower opportunity gap of{" "}
-            <span className="font-semibold text-emerald-700">+62.4</span>{" "}
-            per 1,000 adults — the model predicts 94 borrowers based on
-            economic and digital indicators, but only 31 are observed.
-            Explore how West African markets rank for SME and green lending expansion.
+            Compare observed borrower levels with the typical peer range and
+            use the evidence tier to guide local research. These country-level
+            benchmarks do not show unmet demand or prove that lending will grow.
           </p>
         </div>
         <div className="flex items-center gap-2 ml-4">
@@ -38,7 +36,7 @@ export default function NigeriaCaseStudyCard({
         onClick={onActivate}
         className="mt-4 px-5 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-colors"
       >
-        Load West Africa SME Preset
+        Explore West Africa shortlist
       </button>
     </div>
   );

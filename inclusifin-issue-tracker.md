@@ -1,7 +1,7 @@
 # InclusiFin — Team Issue Tracker
 
 > Plan changed to **headroom vs peers** (`data/app_data`).
-> Implementation branch: `feat/country-deep-dive` · Target: `main` · Last updated: 2026-11-29
+> Implementation branch: `feat/model-limits-explainer` · Target: `main` · Last updated: 2026-11-29
 
 ---
 
@@ -133,7 +133,7 @@
 **Files:** `src/components/LimitsBanner.tsx` (rewrite), visible on home + country
 
 - [x] State headroom did **not** predict later growth in backtest (mostly catch-up from low levels) — it is a **benchmark**
-- [x] Show typical scenario-model error (~57%) and clarify that possible headroom is not proof
+- [x] Explain that about half of scenario estimates miss by more than ~57%; clarify that possible headroom is not proof
 - [x] Coverage: 103 countries with borrower data; only **9** in West Africa
 - [x] Country-level only — no individual customers, competitors, rules, or currency risk
 - [x] Displayed benchmark values and coverage counts come from JSON data

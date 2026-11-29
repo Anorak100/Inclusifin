@@ -70,7 +70,7 @@ export default function HomePage() {
               ~{sliderModelData.typical_model_error_pct}%
             </p>
             <p className="mt-0.5 text-xs text-white/70">
-              typical scenario-model error
+              what-if error; about half of estimates miss by more
             </p>
           </div>
         </div>

@@ -72,7 +72,7 @@ export default function WhatIfSimulator({ country, model }: Props) {
       <div className="max-w-3xl">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">Explore a scenario</p>
         <h2 id="scenario-heading" className="mt-1 text-xl font-bold text-brand-plum">What-if patterns across countries</h2>
-        <p className="mt-2 text-sm leading-6 text-brand-plum/65">Adjust country indicators to see how the cross-country model changes its typical range. These patterns do not show causes or forecast what would happen.</p>
+        <p className="mt-2 text-sm leading-6 text-brand-plum/65">Adjust country indicators to see how the cross-country model changes its typical range. These patterns do not show causes or predict how real-world changes affect lending.</p>
       </div>
 
       <div className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -98,7 +98,7 @@ export default function WhatIfSimulator({ country, model }: Props) {
         <p className="text-xs font-bold uppercase tracking-[0.1em] text-brand-plum/55">Scenario typical range</p>
         <p className="mt-1 text-2xl font-bold tabular-nums text-brand-plum">{numberFormat.format(Math.round(result.low))}–{numberFormat.format(Math.round(result.high))} <span className="text-sm font-medium">per 1,000 adults</span></p>
         <p className="mt-2 text-sm font-semibold text-brand-violet">Model pattern: {result.change > 0 ? "+" : ""}{result.change.toFixed(0)}% relative to baseline</p>
-        <p className="mt-1 text-xs leading-5 text-brand-plum/55">The model has a typical error of about {model.typical_model_error_pct}%. The range is a rough scenario illustration, not a forecast.</p>
+        <p className="mt-1 text-xs leading-5 text-brand-plum/55">About half of scenario estimates miss by more than ~{model.typical_model_error_pct}%. This is a rough illustration of cross-country patterns, not a prediction of real-world outcomes.</p>
       </div>
     </section>
   );
