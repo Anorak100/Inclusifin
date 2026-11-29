@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import "./globals.css";
 
 const siteTitle = "InclusiFin — Market Screening for Financial Inclusion";
@@ -37,13 +38,15 @@ export default function RootLayout({
         <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between h-16">
-              <a href="/" className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-blue-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">IF</span>
-                </div>
-                <span className="text-xl font-bold text-gray-900">
-                  Inclusi<span className="text-emerald-600">Fin</span>
-                </span>
+              <a href="/" className="flex items-center">
+                <Image
+                  src="/logo-full.png"
+                  alt="InclusiFin"
+                  width={392}
+                  height={64}
+                  priority
+                  className="h-8 w-auto"
+                />
               </a>
               <nav className="flex items-center gap-4 sm:gap-6">
                 <a
