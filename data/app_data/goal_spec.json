@@ -1,0 +1,73 @@
+{
+ "goal_types": {
+  "sme_lending": {
+   "label": "Expand SME lending",
+   "weights": {
+    "headroom_score": 0.35,
+    "level_score": 0.2,
+    "climate_safety_score": 0.15,
+    "climate_readiness_score": 0.15,
+    "renewable_score": 0.15
+   }
+  },
+  "digital_finance": {
+   "label": "Grow digital and mobile finance",
+   "weights": {
+    "headroom_score": 0.4,
+    "level_score": 0.25,
+    "climate_safety_score": 0.1,
+    "climate_readiness_score": 0.15,
+    "renewable_score": 0.1
+   }
+  },
+  "green_lending": {
+   "label": "Find green lending markets",
+   "weights": {
+    "headroom_score": 0.25,
+    "level_score": 0.1,
+    "climate_safety_score": 0.1,
+    "climate_readiness_score": 0.25,
+    "renewable_score": 0.3
+   }
+  },
+  "market_entry": {
+   "label": "Choose a market to enter",
+   "weights": {
+    "headroom_score": 0.35,
+    "level_score": 0.15,
+    "climate_safety_score": 0.25,
+    "climate_readiness_score": 0.15,
+    "renewable_score": 0.1
+   }
+  },
+  "benchmarking": {
+   "label": "Benchmark against peers",
+   "weights": {
+    "headroom_score": 0.4,
+    "level_score": 0.1,
+    "climate_safety_score": 0.2,
+    "climate_readiness_score": 0.15,
+    "renewable_score": 0.15
+   }
+  }
+ },
+ "filters": {
+  "region": [
+   "all",
+   "west_africa"
+  ],
+  "income_band": [
+   "all",
+   "low",
+   "lower_middle",
+   "upper_middle",
+   "high"
+  ],
+  "climate_weight": [
+   "low",
+   "medium",
+   "high"
+  ]
+ },
+ "note": "income_band is a GDP-per-person proxy until the official World Bank income group is added. headroom is vs peers; it did not predict later growth in our backtest."
+}
