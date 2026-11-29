@@ -63,7 +63,7 @@ export default function HomePage() {
 
       {/* Two-column: Goal Box + Guided Form */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <GoalBox onResult={handleGoalResult} />
+        <GoalBox onResult={handleGoalResult} currentConfig={config} />
         <GuidedGoalForm config={config} onChange={handleFormChange} />
       </div>
 
