@@ -1,14 +1,17 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import type { CountryRecord, Tier } from "@/lib/types";
+import type { CountryRecord, SliderModel, Tier } from "@/lib/types";
 import countriesData from "@/data/countries.json";
 import metaData from "@/data/meta.json";
+import sliderModelData from "@/data/slider_model.json";
 import CountryCharts from "@/components/CountryCharts";
+import WhatIfSimulator from "@/components/WhatIfSimulator";
 import LimitsBanner from "@/components/LimitsBanner";
 import MarketTierBadge from "@/components/MarketTierBadge";
 import { ArrowLeft, ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 const countries = countriesData as CountryRecord[];
+const sliderModel = sliderModelData as SliderModel;
 
 const INCOME_BAND_LABELS: Record<CountryRecord["income_band"], string> = {
   low: "Low income proxy",
@@ -123,6 +126,28 @@ export default async function CountryPage({ params }: CountryPageProps) {
       </div>
 
       <section className="mt-6 rounded-[1.75rem] border border-brand-violet/10 bg-white p-6 shadow-sm sm:p-8">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">Longer-term context</p>
+        <h2 className="mt-2 text-xl font-bold text-brand-plum">Momentum and climate indicators</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-brand-plum/65">
+          Momentum compares average borrower levels in 2022–24 with 2017–19. Climate scores are percentile ranks among countries; they describe context, not lending performance.
+        </p>
+        <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+          <ContextMetric
+            label="Borrower momentum · log change"
+            value={country.momentum === null
+              ? "Not available"
+              : `${country.momentum > 0 ? "+" : ""}${country.momentum.toFixed(2)} (${country.momentum > 0 ? "+" : ""}${((Math.exp(country.momentum) - 1) * 100).toFixed(0)}% approx.)`}
+          />
+          <ContextMetric label="Climate readiness percentile" value={scoreLabel(country.climate_readiness_score)} />
+          <ContextMetric label="Climate safety percentile" value={scoreLabel(country.climate_safety_score)} />
+          <ContextMetric label="Renewable energy percentile" value={scoreLabel(country.renewable_score)} />
+          <ContextMetric label="Climate risk index" value={country.inform_climate_driven_inform_risk_indicator === null ? "Not available" : `${country.inform_climate_driven_inform_risk_indicator.toFixed(1)} / 10`} />
+        </dl>
+      </section>
+
+      <WhatIfSimulator country={country} model={sliderModel} />
+
+      <section className="mt-6 rounded-[1.75rem] border border-brand-violet/10 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">
           Reading this result
         </p>
@@ -216,4 +241,8 @@ function ContextMetric({ label, value }: { label: string; value: string }) {
       </dd>
     </div>
   );
+}
+
+function scoreLabel(value: number | null) {
+  return value === null ? "Not available" : `${Math.round(value * 100)}th percentile`;
 }

@@ -63,9 +63,9 @@ function scoreCountry(
   return (
     (country.headroom_score * weights.headroom_score +
       country.level_score * weights.level_score +
-      country.climate_safety_score * weights.climate_safety_score +
-      country.climate_readiness_score * weights.climate_readiness_score +
-      country.renewable_score * weights.renewable_score) *
+      (country.climate_safety_score ?? 0) * weights.climate_safety_score +
+      (country.climate_readiness_score ?? 0) * weights.climate_readiness_score +
+      (country.renewable_score ?? 0) * weights.renewable_score) *
     100
   );
 }

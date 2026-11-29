@@ -1,7 +1,7 @@
 # InclusiFin — Team Issue Tracker
 
 > Plan changed to **headroom vs peers** (`data/app_data`).
-> Implementation branch: `feat/market-shortlist-ui` · Target: `main` · Last updated: 2026-11-29
+> Implementation branch: `feat/country-deep-dive` · Target: `main` · Last updated: 2026-11-29
 
 ---
 
@@ -29,9 +29,9 @@
 | `src/data/` swapped to new schema | ✅ |
 | `src/lib/types.ts` + `validation.ts` updated for app_data | ✅ |
 | MVP-1 scoring and MVP-3/4 Path A form + shortlist | ✅ |
-| Country detail redesign | 🟡 MVP-5 follow-ups remain |
+| Country detail redesign | 🟡 MVP-5 implemented; acceptance validation pending |
 | Methodology and honesty panel | ✅ MVP-6 complete |
-| MVP-2 slider simulator | ⏳ Assigned to Adetayo Adeloye (`SpectraOS`); not integrated |
+| MVP-2 slider simulator | 🟡 Implemented and integrated into country pages; acceptance validation pending |
 | Legacy Gemini Goal Box/API and old-schema simulator surfaces | ✅ removed from this branch |
 | README/CI review and MVP-8 acceptance | ⏳ outstanding |
 
@@ -64,17 +64,17 @@
 ### MVP-2 — Rebuild what-if simulator (slider_model)
 
 **Priority:** 🔴 High · **Role:** Full-stack · **Owner:** Adetayo Adeloye (`SpectraOS`)
-**Status:** Assigned; implementation is not integrated into this branch · **Issue:** `Anorak100/Inclusifin#9`
+**Status:** Implemented and integrated into country pages on `feat/country-deep-dive`; acceptance validation pending · **Issue:** `Anorak100/Inclusifin#9`
 
 **Files:** `src/lib/simulator.ts`, `src/components/WhatIfSimulator.tsx`, `src/data/slider_model.json`
 
-- [ ] Implement live browser formula from README:
+- [x] Implement live browser formula from README:
   `new_expected = expm1(log1p(expected) + sum(coef[f] * (new[f] - base[f])))`
-- [ ] Income via `log_gdp_pc` with `ln(1 + pct_change)`; clamp all inputs to bounds
-- [ ] Grey out / de-emphasize weak levers (urbanisation, renewable share)
-- [ ] Label as **patterns across countries**, not causes or forecasts
+- [x] Income via `log_gdp_pc` with `ln(1 + pct_change)`; clamp all inputs to bounds
+- [x] Grey out / de-emphasize weak levers (urbanisation, renewable share)
+- [x] Label as **patterns across countries**, not causes or forecasts
 - [ ] Check: Nigeria +10 internet points ≈ **+15%** to expected value
-- [ ] Never display a single exact expected as the hero number — show range when presenting outcomes
+- [x] Never display a single exact expected as the hero number — show range when presenting outcomes
 
 **Depends on:** MVP-1 (or can proceed in parallel once types are stable ✅)
 
@@ -118,10 +118,10 @@
 - [x] Actual vs typical range as **marker + band** (never a lone exact expected)
 - [x] Tier badge + direction (`below_peers` / `ahead_of_peers`)
 - [x] Headroom and starting level (actual)
-- [ ] Add momentum and climate-score details
+- [x] Add momentum and climate-score details
 - [x] Show key country indicators and note that renewable share includes traditional fuels
 - [x] Add a “What this cannot tell you” note on every country screen
-- [ ] Wire the what-if simulator (MVP-2) into the page
+- [x] Wire the what-if simulator (MVP-2) into the page
 - [x] Static routes for ~103 countries with borrower data
 
 ---
