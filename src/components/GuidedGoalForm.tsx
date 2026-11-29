@@ -1,8 +1,21 @@
 "use client";
 
-import type { GoalConfig, GoalPreset } from "@/lib/types";
-import { validateGoalConfig, VALID_REGIONS, VALID_INCOME_GROUPS } from "@/lib/validation";
-import { getPresetDefaults } from "@/lib/scoring";
+import goalSpecJson from "@/data/goal_spec.json" with { type: "json" };
+import type {
+  ClimateWeight,
+  GoalConfig,
+  GoalSpec,
+  GoalType,
+  IncomeBand,
+  RegionFilter,
+} from "@/lib/types";
+import {
+  validateGoalConfig,
+  VALID_CLIMATE_WEIGHTS,
+  VALID_GOAL_TYPES,
+  VALID_INCOME_BANDS,
+  VALID_REGIONS,
+} from "@/lib/validation";
 import { SlidersHorizontal } from "lucide-react";
 
 interface GuidedGoalFormProps {
@@ -10,162 +23,164 @@ interface GuidedGoalFormProps {
   onChange: (config: GoalConfig) => void;
 }
 
-const PRESET_LABELS: Record<GoalPreset, string> = {
-  sme_lending: "SME Lending Expansion",
-  digital_finance: "Digital Finance Penetration",
-  green_lending: "Green / Sustainable Lending",
-  market_entry: "General Market Entry",
-  benchmarking: "Cross-Country Benchmarking",
+const goalSpec = goalSpecJson as GoalSpec;
+
+const INCOME_BAND_LABELS: Record<IncomeBand, string> = {
+  all: "All income bands",
+  low: "Low income",
+  lower_middle: "Lower-middle income",
+  upper_middle: "Upper-middle income",
+  high: "High income",
 };
 
-export default function GuidedGoalForm({ config, onChange }: GuidedGoalFormProps) {
+const REGION_LABELS: Record<RegionFilter, string> = {
+  all: "All regions",
+  west_africa: "West Africa",
+};
+
+const CLIMATE_WEIGHT_LABELS: Record<ClimateWeight, string> = {
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+};
+
+const selectClassName =
+  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-200";
+
+export default function GuidedGoalForm({
+  config,
+  onChange,
+}: GuidedGoalFormProps) {
   const update = (partial: Partial<GoalConfig>) => {
     onChange(validateGoalConfig({ ...config, ...partial }));
   };
 
-  const handlePresetChange = (preset: GoalPreset) => {
-    const defaults = getPresetDefaults(preset);
-    onChange(validateGoalConfig({ ...config, preset, ...defaults }));
-  };
-
-  const handleIncomeToggle = (group: string) => {
-    const current = config.incomeGroups;
-    const updated = current.includes(group)
-      ? current.filter((g) => g !== group)
-      : [...current, group];
-    if (updated.length > 0) {
-      update({ incomeGroups: updated });
-    }
-  };
-
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-      <div className="flex items-center gap-2 mb-4">
-        <SlidersHorizontal className="w-5 h-5 text-emerald-600" />
-        <h2 className="text-lg font-semibold text-gray-900">
-          Guided Goal Settings
+    <section
+      aria-labelledby="goal-form-heading"
+      className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
+    >
+      <div className="mb-5 flex items-center gap-2">
+        <SlidersHorizontal
+          aria-hidden="true"
+          className="h-5 w-5 text-emerald-600"
+        />
+        <h2
+          id="goal-form-heading"
+          className="text-lg font-semibold text-gray-900"
+        >
+          Choose your screening goal
         </h2>
       </div>
 
-      {/* Preset selector */}
-      <div className="mb-5">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Goal Preset
-        </label>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-          {(Object.keys(PRESET_LABELS) as GoalPreset[]).map((preset) => (
-            <button
-              key={preset}
-              onClick={() => handlePresetChange(preset)}
-              className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors ${
-                config.preset === preset
-                  ? "bg-emerald-50 border-emerald-300 text-emerald-800"
-                  : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100"
-              }`}
-            >
-              {PRESET_LABELS[preset]}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Region selector */}
-      <div className="mb-5">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Region
-        </label>
-        <select
-          value={config.region}
-          onChange={(e) => update({ region: e.target.value })}
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-800 focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
-        >
-          {VALID_REGIONS.map((r) => (
-            <option key={r} value={r}>
-              {r === "ALL" ? "All Regions" : r}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Income groups */}
-      <div className="mb-5">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Income Groups
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {VALID_INCOME_GROUPS.map((group) => (
-            <button
-              key={group}
-              onClick={() => handleIncomeToggle(group)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-colors ${
-                config.incomeGroups.includes(group)
-                  ? "bg-emerald-50 border-emerald-300 text-emerald-800"
-                  : "bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100"
-              }`}
-            >
-              {group}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Weights */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Access Gap Weight:{" "}
-            <span className="text-emerald-600">
-              {(config.accessGapWeight * 100).toFixed(0)}%
-            </span>
+          <label
+            htmlFor="goal-type"
+            className="mb-1.5 block text-sm font-medium text-gray-800"
+          >
+            Goal type
           </label>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={config.accessGapWeight * 100}
-            onChange={(e) =>
-              update({ accessGapWeight: parseInt(e.target.value) / 100 })
+          <select
+            id="goal-type"
+            name="goalType"
+            className={selectClassName}
+            value={config.goalType}
+            onChange={(event) =>
+              update({ goalType: event.currentTarget.value as GoalType })
             }
-            className="w-full accent-emerald-600"
-          />
+          >
+            {VALID_GOAL_TYPES.map((goalType) => (
+              <option key={goalType} value={goalType}>
+                {goalSpec.goal_types[goalType].label}
+              </option>
+            ))}
+          </select>
         </div>
+
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Climate Weight:{" "}
-            <span className="text-emerald-600">
-              {(config.climateWeight * 100).toFixed(0)}%
-            </span>
+          <label
+            htmlFor="region-filter"
+            className="mb-1.5 block text-sm font-medium text-gray-800"
+          >
+            Region
           </label>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={config.climateWeight * 100}
-            onChange={(e) =>
-              update({ climateWeight: parseInt(e.target.value) / 100 })
+          <select
+            id="region-filter"
+            name="region"
+            className={selectClassName}
+            value={config.region}
+            onChange={(event) =>
+              update({ region: event.currentTarget.value as RegionFilter })
             }
-            className="w-full accent-emerald-600"
-          />
+          >
+            {VALID_REGIONS.map((region) => (
+              <option key={region} value={region}>
+                {REGION_LABELS[region]}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="income-band"
+            className="mb-1.5 block text-sm font-medium text-gray-800"
+          >
+            Income band
+          </label>
+          <select
+            id="income-band"
+            name="incomeBand"
+            aria-describedby="income-band-note"
+            className={selectClassName}
+            value={config.incomeBand}
+            onChange={(event) =>
+              update({ incomeBand: event.currentTarget.value as IncomeBand })
+            }
+          >
+            {VALID_INCOME_BANDS.map((incomeBand) => (
+              <option key={incomeBand} value={incomeBand}>
+                {INCOME_BAND_LABELS[incomeBand]}
+              </option>
+            ))}
+          </select>
+          <p id="income-band-note" className="mt-1.5 text-xs text-gray-500">
+            A GDP-per-person proxy, not the official World Bank income group.
+          </p>
+        </div>
+
+        <div>
+          <label
+            htmlFor="climate-weight"
+            className="mb-1.5 block text-sm font-medium text-gray-800"
+          >
+            Climate emphasis
+          </label>
+          <select
+            id="climate-weight"
+            name="climateWeight"
+            className={selectClassName}
+            value={config.climateWeight}
+            onChange={(event) =>
+              update({
+                climateWeight: event.currentTarget.value as ClimateWeight,
+              })
+            }
+          >
+            {VALID_CLIMATE_WEIGHTS.map((climateWeight) => (
+              <option key={climateWeight} value={climateWeight}>
+                {CLIMATE_WEIGHT_LABELS[climateWeight]}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
-      {/* Min data years */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Minimum Data Years:{" "}
-          <span className="text-emerald-600">{config.minDataYears}</span>
-        </label>
-        <input
-          type="range"
-          min={1}
-          max={6}
-          value={config.minDataYears}
-          onChange={(e) =>
-            update({ minDataYears: parseInt(e.target.value) })
-          }
-          className="w-full accent-emerald-600"
-        />
-      </div>
-    </div>
+      <p className="mt-4 text-sm text-gray-500">
+        Changing these settings updates the market shortlist using the available
+        country data. No AI service or API key is required.
+      </p>
+    </section>
   );
 }

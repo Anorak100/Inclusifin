@@ -14,6 +14,13 @@ countries.json - one record per country (103 with borrower data, 2019-2024)
 - slider_base: current values of the what-if inputs; slider_ok false means an input is missing
 - income_band: PROXY from GDP per person, not the official World Bank group
 
+Ranking uses the selected goal's `goal_spec.json` weights: the weighted sum of
+the five score fields is multiplied by 100. The climate setting adjusts the
+three climate-related weights (`climate_safety_score`, `climate_readiness_score`,
+and `renewable_score`) by 0.5x for low, 1x for medium, and 1.5x for high; all
+weights are then normalized to sum to 1. Markets are grouped strong → clear →
+possible → within_range, with source order preserved within each tier.
+
 slider_model.json - run the what-if live in the app
   new_expected = expm1( log1p(expected) + sum(coef[f] * (new[f] - base[f])) )
   For income, change log_gdp_pc by ln(1 + pct_change). Clamp inputs to bounds.

@@ -2,37 +2,24 @@
 // InclusiFin — GoalConfig Validation
 // ===========================================================================
 
+import goalSpecJson from "../data/goal_spec.json" with { type: "json" };
 import type {
   ClimateWeight,
   GoalConfig,
+  GoalSpec,
   GoalType,
   IncomeBand,
   RegionFilter,
 } from "./types";
 
-export const VALID_GOAL_TYPES: GoalType[] = [
-  "sme_lending",
-  "digital_finance",
-  "green_lending",
-  "market_entry",
-  "benchmarking",
-];
+const goalSpec = goalSpecJson as GoalSpec;
 
-export const VALID_REGIONS: RegionFilter[] = ["all", "west_africa"];
+export const VALID_GOAL_TYPES = Object.keys(goalSpec.goal_types) as GoalType[];
 
-export const VALID_INCOME_BANDS: IncomeBand[] = [
-  "all",
-  "low",
-  "lower_middle",
-  "upper_middle",
-  "high",
-];
-
-export const VALID_CLIMATE_WEIGHTS: ClimateWeight[] = [
-  "low",
-  "medium",
-  "high",
-];
+export const VALID_REGIONS: RegionFilter[] = goalSpec.filters.region;
+export const VALID_INCOME_BANDS: IncomeBand[] = goalSpec.filters.income_band;
+export const VALID_CLIMATE_WEIGHTS: ClimateWeight[] =
+  goalSpec.filters.climate_weight;
 
 export const DEFAULT_GOAL_CONFIG: GoalConfig = {
   goalType: "sme_lending",
