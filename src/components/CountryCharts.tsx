@@ -22,25 +22,25 @@ export default function CountryCharts({ country }: CountryChartsProps) {
         {
           label: "Actual",
           value: country.borrower.actual,
-          fill: "#3b82f6",
+          fill: "var(--color-ink)",
         },
         {
           label: "Predicted",
           value: country.borrower.predicted,
-          fill: "#10b981",
+          fill: "var(--color-brand)",
         },
       ]
     : [];
 
   const gapValue = country.borrower?.gap ?? 0;
-  const gapColor = gapValue > 0 ? "#f59e0b" : "#6366f1";
+  const gapColor = gapValue > 0 ? "var(--color-brand)" : "var(--color-gray-700)";
   const gapLabel = gapValue > 0 ? "Under-penetrated" : "Over-penetrated";
 
   return (
     <div className="space-y-6">
       {/* Actual vs Predicted */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <h3 className="text-base font-semibold text-gray-900 mb-1">
+      <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <h3 className="text-lg font-bold text-ink mb-1">
           Borrower Penetration: Actual vs. Model-Predicted
         </h3>
         <p className="text-xs text-gray-500 mb-4">
@@ -50,7 +50,7 @@ export default function CountryCharts({ country }: CountryChartsProps) {
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={borrowerData} barCategoryGap="30%">
-              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-gray-100)" />
               <XAxis dataKey="label" tick={{ fontSize: 13 }} />
               <YAxis
                 tick={{ fontSize: 12 }}
@@ -58,7 +58,7 @@ export default function CountryCharts({ country }: CountryChartsProps) {
                   value: "per 1,000 adults",
                   angle: -90,
                   position: "insideLeft",
-                  style: { fontSize: 11, fill: "#9ca3af" },
+                  style: { fontSize: 11, fill: "var(--color-gray-500)" },
                 }}
               />
               <Tooltip
@@ -75,19 +75,13 @@ export default function CountryCharts({ country }: CountryChartsProps) {
       </div>
 
       {/* Gap indicator */}
-      <div
-        className="rounded-xl border p-4 flex items-center justify-between"
-        style={{
-          backgroundColor: gapValue > 0 ? "#fffbeb" : "#eef2ff",
-          borderColor: gapValue > 0 ? "#fde68a" : "#c7d2fe",
-        }}
-      >
+      <div className="rounded-lg border border-gray-200 bg-white p-6 flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-gray-900">Opportunity Gap</p>
+          <p className="text-sm text-ink">Opportunity Gap</p>
           <p className="text-xs text-gray-600">{gapLabel}</p>
         </div>
         <div
-          className="text-2xl font-bold"
+          className="text-3xl font-bold tabular-nums"
           style={{ color: gapColor }}
         >
           {gapValue > 0 ? "+" : ""}

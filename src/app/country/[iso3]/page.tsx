@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { CountryRecord } from "@/lib/types";
@@ -7,7 +8,7 @@ import CountryCharts from "@/components/CountryCharts";
 import DriverBreakdown from "@/components/DriverBreakdown";
 import WhatIfSimulator from "@/components/WhatIfSimulator";
 import LimitsBanner from "@/components/LimitsBanner";
-import { ArrowLeft, MapPin, Building2, Globe } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 const countries = countriesData as CountryRecord[];
 
@@ -17,6 +18,24 @@ export function generateStaticParams() {
 
 interface CountryPageProps {
   params: Promise<{ iso3: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: CountryPageProps): Promise<Metadata> {
+  const { iso3 } = await params;
+  const country = countries.find(
+    (c) => c.iso3.toLowerCase() === iso3.toLowerCase()
+  );
+  if (!country) return {};
+  const title = `${country.country} — InclusiFin`;
+  const description = `Financial inclusion opportunity gap, climate readiness and what-if simulation for ${country.country}.`;
+  return {
+    title,
+    description,
+    openGraph: { title, description },
+    twitter: { title, description },
+  };
 }
 
 export default async function CountryPage({ params }: CountryPageProps) {
@@ -42,30 +61,27 @@ export default async function CountryPage({ params }: CountryPageProps) {
       {/* Back link */}
       <Link
         href="/"
-        className="inline-flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800 mb-6 transition-colors"
+        className="inline-flex items-center gap-1 text-sm text-brand hover:text-brand-strong mb-6 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Market Scorecard
       </Link>
 
       {/* Country header */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-start justify-between">
+      <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">
+            <h1 className="text-3xl font-bold text-ink mb-2">
               {country.country}
             </h1>
             <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="w-4 h-4" />
                 {country.subRegion ?? country.region}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Building2 className="w-4 h-4" />
                 {country.incomeGroup}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Globe className="w-4 h-4" />
                 {country.iso3}
               </span>
             </div>
@@ -74,10 +90,10 @@ export default async function CountryPage({ params }: CountryPageProps) {
             <div className="text-right">
               <p className="text-xs text-gray-500">Opportunity Gap</p>
               <p
-                className={`text-2xl font-bold ${
+                className={`text-3xl font-bold tabular-nums ${
                   country.borrower.gap > 0
-                    ? "text-amber-600"
-                    : "text-indigo-600"
+                    ? "text-brand"
+                    : "text-gray-700"
                 }`}
               >
                 {country.borrower.gap > 0 ? "+" : ""}
@@ -114,24 +130,24 @@ export default async function CountryPage({ params }: CountryPageProps) {
 
       {/* Peer comparison */}
       {peers.length > 0 && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-          <h3 className="text-base font-semibold text-gray-900 mb-3">
+        <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+          <h3 className="text-lg font-bold text-ink mb-3">
             Regional Peers ({country.region} · {country.incomeGroup})
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-100 text-left">
-                  <th className="py-2 pr-4 text-xs font-medium text-gray-500 uppercase">
+                  <th className="py-2 pr-4 text-xs text-gray-500 uppercase">
                     Country
                   </th>
-                  <th className="py-2 pr-4 text-xs font-medium text-gray-500 uppercase">
+                  <th className="py-2 pr-4 text-xs text-gray-500 uppercase">
                     Actual
                   </th>
-                  <th className="py-2 pr-4 text-xs font-medium text-gray-500 uppercase">
+                  <th className="py-2 pr-4 text-xs text-gray-500 uppercase">
                     Predicted
                   </th>
-                  <th className="py-2 text-xs font-medium text-gray-500 uppercase">
+                  <th className="py-2 text-xs text-gray-500 uppercase">
                     Gap
                   </th>
                 </tr>
@@ -142,7 +158,7 @@ export default async function CountryPage({ params }: CountryPageProps) {
                     <td className="py-2 pr-4">
                       <Link
                         href={`/country/${p.iso3}`}
-                        className="text-blue-600 hover:underline"
+                        className="text-brand hover:underline"
                       >
                         {p.country}
                       </Link>
@@ -153,12 +169,12 @@ export default async function CountryPage({ params }: CountryPageProps) {
                     <td className="py-2 pr-4 text-gray-600">
                       {p.borrower?.predicted.toFixed(1) ?? "—"}
                     </td>
-                    <td className="py-2 font-medium">
+                    <td className="py-2">
                       <span
                         className={
                           (p.borrower?.gap ?? 0) > 0
-                            ? "text-amber-600"
-                            : "text-indigo-600"
+                            ? "text-brand"
+                            : "text-gray-700"
                         }
                       >
                         {(p.borrower?.gap ?? 0) > 0 ? "+" : ""}

@@ -1,6 +1,5 @@
 import modelMetaData from "@/data/model_meta.json";
 import LimitsBanner from "@/components/LimitsBanner";
-import { FlaskConical, BarChart3, Database } from "lucide-react";
 import type { ModelMeta } from "@/lib/types";
 
 export default function MethodologyPage() {
@@ -8,41 +7,38 @@ export default function MethodologyPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">Methodology</h1>
+      <h1 className="text-3xl font-bold text-ink mb-2">Methodology</h1>
       <p className="text-gray-600 mb-8 max-w-2xl">
         Transparent documentation of data sources, model validation metrics,
         scoring formulas, and known limitations.
       </p>
 
       {/* Model Validation */}
-      <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center gap-2 mb-4">
-          <FlaskConical className="w-5 h-5 text-blue-600" />
-          <h2 className="text-lg font-semibold text-gray-900">
-            Model Validation Metrics
-          </h2>
-        </div>
+      <section className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+        <h2 className="text-lg font-bold text-ink mb-4">
+          Model Validation Metrics
+        </h2>
 
         {Object.entries(meta.targets).map(([target, info]) => (
           <div key={target} className="mb-6 last:mb-0">
-            <h3 className="text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-gray-700 mb-2 uppercase tracking-wider">
               {target} {info.unit} {info.primary && "(Primary Target)"}
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-gray-200 text-left">
-                    <th className="py-2 pr-4 font-medium text-gray-500">Model</th>
-                    <th className="py-2 pr-4 font-medium text-gray-500">
+                    <th className="py-2 pr-4 text-gray-500">Model</th>
+                    <th className="py-2 pr-4 text-gray-500">
                       R² (Country Holdout)
                     </th>
-                    <th className="py-2 pr-4 font-medium text-gray-500">
+                    <th className="py-2 pr-4 text-gray-500">
                       MAE (Country)
                     </th>
-                    <th className="py-2 pr-4 font-medium text-gray-500">
+                    <th className="py-2 pr-4 text-gray-500">
                       R² (Later Years)
                     </th>
-                    <th className="py-2 font-medium text-gray-500">
+                    <th className="py-2 text-gray-500">
                       MAE (Later Years)
                     </th>
                   </tr>
@@ -50,7 +46,7 @@ export default function MethodologyPage() {
                 <tbody className="divide-y divide-gray-100">
                   {Object.entries(info.models).map(([modelName, m]) => (
                     <tr key={modelName}>
-                      <td className="py-2 pr-4 font-medium text-gray-900">
+                      <td className="py-2 pr-4 text-ink">
                         {modelName}
                       </td>
                       <td className="py-2 pr-4 text-gray-700">
@@ -75,16 +71,13 @@ export default function MethodologyPage() {
       </section>
 
       {/* Scoring Formula */}
-      <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center gap-2 mb-4">
-          <BarChart3 className="w-5 h-5 text-emerald-600" />
-          <h2 className="text-lg font-semibold text-gray-900">
+      <section className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+        <h2 className="text-lg font-bold text-ink mb-4">
             Sustainable Inclusion Score
-          </h2>
-        </div>
+        </h2>
         <div className="space-y-4 text-sm text-gray-700">
           <div>
-            <h4 className="font-semibold text-gray-900 mb-1">
+            <h4 className="font-bold text-ink mb-1">
               1. Normalized Opportunity Gap Score (S_gap ∈ [0, 100])
             </h4>
             <p>
@@ -96,7 +89,7 @@ export default function MethodologyPage() {
             </p>
           </div>
           <div>
-            <h4 className="font-semibold text-gray-900 mb-1">
+            <h4 className="font-bold text-ink mb-1">
               2. Sustainable & Climate Readiness Score (S_green ∈ [0, 100])
             </h4>
             <p>
@@ -107,7 +100,7 @@ export default function MethodologyPage() {
             </p>
           </div>
           <div>
-            <h4 className="font-semibold text-gray-900 mb-1">
+            <h4 className="font-bold text-ink mb-1">
               3. Composite Score (S_total ∈ [0, 100])
             </h4>
             <p className="font-mono text-xs bg-gray-50 p-3 rounded-lg">
@@ -123,11 +116,8 @@ export default function MethodologyPage() {
       </section>
 
       {/* Data sources */}
-      <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
-        <div className="flex items-center gap-2 mb-4">
-          <Database className="w-5 h-5 text-purple-600" />
-          <h2 className="text-lg font-semibold text-gray-900">Data Sources</h2>
-        </div>
+      <section className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+        <h2 className="text-lg font-bold text-ink mb-4">Data Sources</h2>
         <ul className="space-y-2 text-sm text-gray-700">
           <li>
             <strong>IMF Financial Access Survey (FAS):</strong> Depositors &
