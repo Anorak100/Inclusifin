@@ -1,10 +1,16 @@
 // ===========================================================================
-// InclusiFin — GoalConfig Validation & Clamping
+// InclusiFin — GoalConfig Validation
 // ===========================================================================
 
-import type { GoalConfig, GoalPreset } from "./types";
+import type {
+  ClimateWeight,
+  GoalConfig,
+  GoalType,
+  IncomeBand,
+  RegionFilter,
+} from "./types";
 
-const VALID_PRESETS: GoalPreset[] = [
+export const VALID_GOAL_TYPES: GoalType[] = [
   "sme_lending",
   "digital_finance",
   "green_lending",
@@ -12,99 +18,52 @@ const VALID_PRESETS: GoalPreset[] = [
   "benchmarking",
 ];
 
-const VALID_REGIONS = [
-  "ALL",
-  "Sub-Saharan Africa",
-  "West Africa",
-  "South Asia",
-  "East Asia & Pacific",
-  "Europe & Central Asia",
-  "Latin America & Caribbean",
-  "Middle East & North Africa",
-  "North America",
+export const VALID_REGIONS: RegionFilter[] = ["all", "west_africa"];
+
+export const VALID_INCOME_BANDS: IncomeBand[] = [
+  "all",
+  "low",
+  "lower_middle",
+  "upper_middle",
+  "high",
 ];
 
-const VALID_INCOME_GROUPS = [
-  "Low income",
-  "Lower middle income",
-  "Upper middle income",
-  "High income",
+export const VALID_CLIMATE_WEIGHTS: ClimateWeight[] = [
+  "low",
+  "medium",
+  "high",
 ];
 
-/** Default GoalConfig values */
 export const DEFAULT_GOAL_CONFIG: GoalConfig = {
-  preset: "market_entry",
-  region: "ALL",
-  incomeGroups: ["Low income", "Lower middle income", "Upper middle income"],
-  accessGapWeight: 0.5,
-  climateWeight: 0.5,
-  minDataYears: 3,
+  goalType: "sme_lending",
+  region: "all",
+  incomeBand: "all",
+  climateWeight: "medium",
 };
 
-/** Clamp a number to [min, max] */
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
+function pick<T extends string>(value: unknown, allowed: T[], fallback: T): T {
+  return typeof value === "string" && (allowed as string[]).includes(value)
+    ? (value as T)
+    : fallback;
 }
 
-/** Validate and sanitize a GoalConfig, clamping out-of-range values */
+/** Validate and sanitize a GoalConfig */
 export function validateGoalConfig(
   input: Partial<GoalConfig> | undefined | null
 ): GoalConfig {
-  const config = { ...DEFAULT_GOAL_CONFIG, ...(input ?? {}) };
-
-  // Validate preset
-  if (!VALID_PRESETS.includes(config.preset)) {
-    config.preset = DEFAULT_GOAL_CONFIG.preset;
-  }
-
-  // Validate region
-  if (!VALID_REGIONS.includes(config.region)) {
-    config.region = "ALL";
-  }
-
-  // Validate income groups
-  if (!Array.isArray(config.incomeGroups) || config.incomeGroups.length === 0) {
-    config.incomeGroups = DEFAULT_GOAL_CONFIG.incomeGroups;
-  } else {
-    config.incomeGroups = config.incomeGroups.filter((g) =>
-      VALID_INCOME_GROUPS.includes(g)
-    );
-    if (config.incomeGroups.length === 0) {
-      config.incomeGroups = DEFAULT_GOAL_CONFIG.incomeGroups;
-    }
-  }
-
-  // Clamp weights
-  config.accessGapWeight = clamp(
-    typeof config.accessGapWeight === "number" ? config.accessGapWeight : 0.5,
-    0,
-    1
-  );
-  config.climateWeight = clamp(
-    typeof config.climateWeight === "number" ? config.climateWeight : 0.5,
-    0,
-    1
-  );
-
-  // Clamp optional maxClimateRisk
-  if (
-    typeof config.maxClimateRisk === "number" &&
-    Number.isFinite(config.maxClimateRisk)
-  ) {
-    config.maxClimateRisk = clamp(config.maxClimateRisk, 0, 10);
-  } else {
-    delete config.maxClimateRisk;
-  }
-
-  // Clamp minDataYears
-  config.minDataYears = Math.max(
-    1,
-    Math.round(
-      typeof config.minDataYears === "number" ? config.minDataYears : 3
-    )
-  );
-
-  return config;
+  const src = input ?? {};
+  return {
+    goalType: pick(src.goalType, VALID_GOAL_TYPES, DEFAULT_GOAL_CONFIG.goalType),
+    region: pick(src.region, VALID_REGIONS, DEFAULT_GOAL_CONFIG.region),
+    incomeBand: pick(
+      src.incomeBand,
+      VALID_INCOME_BANDS,
+      DEFAULT_GOAL_CONFIG.incomeBand
+    ),
+    climateWeight: pick(
+      src.climateWeight,
+      VALID_CLIMATE_WEIGHTS,
+      DEFAULT_GOAL_CONFIG.climateWeight
+    ),
+  };
 }
-
-export { VALID_PRESETS, VALID_REGIONS, VALID_INCOME_GROUPS };

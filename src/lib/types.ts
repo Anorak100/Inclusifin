@@ -1,131 +1,156 @@
 // ===========================================================================
-// InclusiFin — Core TypeScript Types
+// InclusiFin — Core TypeScript Types (app_data schema)
 // ===========================================================================
 
-/** Goal presets for the guided form */
-export type GoalPreset =
+export type GoalType =
   | "sme_lending"
   | "digital_finance"
   | "green_lending"
   | "market_entry"
   | "benchmarking";
 
-/** Validated goal configuration — both Path A and Path B produce this */
+export type RegionFilter = "all" | "west_africa";
+export type IncomeBand = "all" | "low" | "lower_middle" | "upper_middle" | "high";
+export type ClimateWeight = "low" | "medium" | "high";
+
+export type Tier = "strong" | "clear" | "possible" | "within_range";
+export type Direction = "below_peers" | "ahead_of_peers";
+
+/** Goal form config — Path A only for core MVP (no API key required) */
 export interface GoalConfig {
-  preset: GoalPreset;
-  region: string;               // "ALL" | "West Africa" | "Sub-Saharan Africa" | ...
-  incomeGroups: string[];       // e.g., ["Low income", "Lower middle income"]
-  accessGapWeight: number;      // 0.0 to 1.0 (default 0.5)
-  climateWeight: number;        // 0.0 to 1.0 (default 0.5)
-  maxClimateRisk?: number;      // Optional INFORM risk ceiling (0-10)
-  minDataYears: number;         // Default 3
+  goalType: GoalType;
+  region: RegionFilter;
+  incomeBand: IncomeBand;
+  climateWeight: ClimateWeight;
 }
 
-/** Borrower or depositor gap data */
-export interface GapData {
-  actual: number;
-  predicted: number;
-  gap: number;
-  nYears: number;
+export interface SliderBase {
+  log_gdp_pc: number;
+  mobile_subs_per100: number;
+  internet_users_pct: number;
+  urban_pop_pct: number;
+  loans_pct_gdp: number;
+  renewable_energy_pct: number;
 }
 
-/** Compact yearly series for country charts */
-export interface CountryYearPoint {
-  year: number;
-  borrowersPer1000?: number;
-  depositorsPer1000?: number;
-}
-
-/** Enriched country record from countries.json */
+/** Country record from countries.json */
 export interface CountryRecord {
   iso3: string;
   country: string;
-  region: string;
-  subRegion: string | null;
-  incomeGroup: string;
-  borrower?: GapData;
-  depositor?: GapData;
-  latestYear?: number;
-  timeSeries?: CountryYearPoint[];
-  // Climate & sustainability indicators (from panel when available)
-  ndGainReadiness?: number;
-  renewableEnergyShare?: number;
-  informClimateRisk?: number;
-  co2PerCapita?: number;
-  // Digital & economic indicators
-  mobileSubscriptionsPer100?: number;
-  internetUsersPct?: number;
-  domesticCreditGdpPct?: number;
-  gdpPerCapitaUsd?: number;
-  urbanPopulationPct?: number;
-  adultLiteracyPct?: number;
+  actual: number;
+  expected: number;
+  headroom: number;
+  headroom_pct: number;
+  log_gap: number;
+  tier: Tier;
+  direction: Direction;
+  range_low: number;
+  range_high: number;
+  momentum: number | null;
+  n_years: number;
+  income_band: Exclude<IncomeBand, "all">;
+  west_africa: boolean;
+  headroom_score: number;
+  level_score: number;
+  climate_readiness_score: number;
+  climate_safety_score: number;
+  renewable_score: number;
+  slider_ok: boolean;
+  gdp_per_capita_usd: number;
+  population: number;
+  log_gdp_pc: number;
+  gdp_growth_pct: number;
+  log_pop: number;
+  mobile_subs_per100: number;
+  internet_users_pct: number;
+  urban_pop_pct: number;
+  loans_pct_gdp: number;
+  renewable_energy_pct: number;
+  co2_per_capita: number;
+  ndgain_imf_adapted_nd_gain_index: number;
+  inform_climate_driven_inform_risk_indicator: number;
+  slider_base: SliderBase;
 }
 
-/** Scored market result from the ranking engine */
+export type ScoreField =
+  | "headroom_score"
+  | "level_score"
+  | "climate_safety_score"
+  | "climate_readiness_score"
+  | "renewable_score";
+
+export interface GoalTypeSpec {
+  label: string;
+  weights: Record<ScoreField, number>;
+}
+
+export interface GoalSpec {
+  goal_types: Record<GoalType, GoalTypeSpec>;
+  filters: {
+    region: RegionFilter[];
+    income_band: IncomeBand[];
+    climate_weight: ClimateWeight[];
+  };
+  note: string;
+}
+
 export interface ScoredMarket {
   iso3: string;
   country: string;
-  region: string;
-  subRegion: string | null;
-  incomeGroup: string;
-  gapScore: number;           // S_gap ∈ [0, 100]
-  greenScore: number;         // S_green ∈ [0, 100]
-  greenDataCompleteness: number; // 0–100%
-  totalScore: number;         // S_total ∈ [0, 100]
-  borrowerGap: number;
-  borrowerActual: number;
-  borrowerPredicted: number;
-  rank: number;
+  incomeBand: Exclude<IncomeBand, "all">;
+  westAfrica: boolean;
+  tier: Tier;
+  direction: Direction;
+  score: number;
+  headroom: number;
+  actual: number;
+  rangeLow: number;
+  rangeHigh: number;
+  reason: string;
+  shortlistOrder: number;
 }
 
-/** What-if simulation inputs (deltas from baseline) */
 export interface SimulationInput {
-  mobileSubscriptionsDelta: number;    // +0 to +30
-  internetUsersDelta: number;          // +0% to +25%
-  domesticCreditDelta: number;         // +0% to +15%
-  renewableEnergyDelta: number;        // +0% to +20%
+  /** Percent change in income (e.g. +10 = +10%) */
+  incomePctChange: number;
+  mobileDelta: number;
+  internetDelta: number;
+  loansDelta: number;
+  /** Weak — UI should grey out */
+  urbanDelta: number;
+  /** Weak — UI should grey out */
+  renewableDelta: number;
 }
 
-/** What-if simulation result */
 export interface SimulationResult {
-  baselinePredicted: number;
-  adjustedPredicted: number;
-  delta: number;
-  contributions: {
-    mobile: number;
-    internet: number;
-    credit: number;
-    renewable: number;
-  };
+  /** Internal point estimate — do not display as a single headline number */
+  newExpected: number;
+  baselineRangeLow: number;
+  baselineRangeHigh: number;
+  scenarioRangeLow: number;
+  scenarioRangeHigh: number;
+  /** Approximate % change in expected level (for copy like "+15%") */
+  expectedPctChange: number;
 }
 
-/** Model metadata from model_meta.json */
-export interface ModelMeta {
-  targets: Record<string, {
-    primary: boolean;
-    unit: string;
-    models: Record<string, {
-      r2_country_holdout: number;
-      mae_country_holdout: number;
-      r2_later_years: number;
-      mae_later_years: number;
-    }>;
-  }>;
-  featureImportances: Record<string, number>;
-  normalizationBounds: Record<string, { min?: number; max?: number; p5?: number; p95?: number }>;
-  simulatorCoefficients: Record<string, number>;
-  panelDerived?: boolean;
-  panelRows?: number;
+export interface SliderModel {
+  what_it_is: string;
+  target_scale: string;
+  r2_unseen_countries: number;
+  coef_per_unit: Record<keyof SliderBase, number>;
+  formula: string;
+  bounds: Record<string, [number | null, number | null]>;
+  typical_effects: Record<string, number>;
+  weak_inputs: string[];
+  typical_model_error_pct: number;
 }
 
-/** Gemini API route response */
-export interface GoalApiResponse {
-  config: GoalConfig;
-  markets: ScoredMarket[];
-  summary?: string;
-  clarifyingQuestion?: string;
-  outOfScope?: boolean;
-  fallback?: boolean;
-  rateLimited?: boolean;
-  message?: string;
+export interface AppMeta {
+  benchmark_model: string;
+  r2_unseen_countries: number;
+  error_bands_as_factors: Record<string, number>;
+  tier_rules: Record<Tier, string>;
+  tier_counts: Record<string, number>;
+  countries_with_borrower_data: number;
+  backtest_note: string;
 }
