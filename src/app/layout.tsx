@@ -4,9 +4,15 @@ import SiteNav from "@/components/SiteNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "InclusiFin | Country market screening",
+  title: "InclusiFin | Inclusive Financial Solutions",
   description:
-    "Compare borrowing with similar countries and choose markets for further research.",
+    "B2B market-screening and benchmark intelligence for financial expansion and sustainability. Compare borrower access with peer economies and climate context.",
+  openGraph: {
+    title: "InclusiFin | Inclusive Financial Solutions",
+    description:
+      "Smart market screening for inclusive, climate-aware lending.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

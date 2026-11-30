@@ -1,13 +1,8 @@
-"use client";
-
-import { useCallback, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 import Link from "next/link";
-import type { CountryRecord, GoalConfig } from "@/lib/types";
-import { DEFAULT_GOAL_CONFIG } from "@/lib/validation";
-import { formatRange, formatWhole } from "@/lib/presentation";
-import GuidedGoalForm from "@/components/GuidedGoalForm";
-import GeminiGoalBox from "@/components/GeminiGoalBox";
+import type { CountryRecord } from "@/lib/types";
+import { formatWhole } from "@/lib/presentation";
+import ScreeningWorkspace from "@/components/ScreeningWorkspace";
 import RangeBar from "@/components/RangeBar";
 import MarketTierBadge from "@/components/MarketTierBadge";
 import countriesData from "@/data/countries.json";
@@ -54,36 +49,22 @@ const audiences = [
 ];
 
 export default function HomePage() {
-  const router = useRouter();
-  const [config, setConfig] = useState<GoalConfig>(DEFAULT_GOAL_CONFIG);
-
-  const handleConfigChange = useCallback((nextConfig: GoalConfig) => {
-    setConfig(nextConfig);
-  }, []);
-
-  function findMarkets() {
-    const query = new URLSearchParams({
-      goalType: config.goalType,
-      region: config.region,
-      incomeBand: config.incomeBand,
-      climateWeight: config.climateWeight,
-    });
-    router.push(`/shortlist?${query.toString()}`);
-  }
-
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-      <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+    <div className="mx-auto w-full max-w-7xl px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8">
+      <section className="grid min-w-0 items-center gap-8 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand-violet/15 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-brand-violet">
+          <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-brand-violet/15 bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-brand-violet sm:text-[11px] sm:tracking-[0.15em]">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-coral" />
-            B2B market-screening & benchmark intelligence
+            InclusiFin - Inclusive Financial Solutions
           </p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-brand-plum sm:text-5xl lg:text-6xl">
-            Financial expansion and sustainability screening, grounded in peer benchmarks.
+          <h1 className="mt-5 max-w-3xl text-3xl font-bold leading-[1.1] tracking-tight text-brand-plum sm:mt-6 sm:text-5xl lg:text-6xl">
+            InclusiFin is a B2B market-screening and benchmark intelligence system.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-brand-plum/70 sm:text-lg sm:leading-8">
-            InclusiFin helps financial institutions identify where to investigate next. Teams lack a fast, comparable first screen for borrower access and climate context across markets. We bring those signals together so expansion and sustainability teams can build an evidence-backed shortlist.
+          <p className="mt-4 max-w-2xl text-base font-semibold leading-6 text-brand-violet sm:mt-5 sm:text-xl sm:leading-7">
+            Smart market screening for inclusive, climate-aware lending.
+          </p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-6 text-brand-plum/70 sm:text-lg sm:leading-8">
+            Built for financial expansion and sustainability screening, InclusiFin helps financial institutions identify where to investigate next. Teams lack a fast, comparable first screen for borrower access and climate context across markets. We bring those signals together so expansion and sustainability teams can build an evidence-backed shortlist.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
@@ -99,9 +80,9 @@ export default function HomePage() {
               Explore Nigeria Benchmark
             </Link>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <StatPill value={formatWhole(metaData.countries_with_borrower_data)} label={`countries Â· ${westAfricaCount} in West Africa`} />
-            <StatPill value={`RÂ² ${metaData.r2_unseen_countries.toFixed(2)}`} label="unseen-country benchmark" />
+          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3">
+            <StatPill value={formatWhole(metaData.countries_with_borrower_data)} label={`countries | ${westAfricaCount} in West Africa`} />
+            <StatPill value={`R2 ${metaData.r2_unseen_countries.toFixed(2)}`} label="unseen-country benchmark" />
             <StatPill value={formatWhole(tierCount)} label="evidence tiers" />
           </div>
         </div>
@@ -109,7 +90,7 @@ export default function HomePage() {
         {nigeria && <BenchmarkPreview country={nigeria} />}
       </section>
 
-      <section aria-labelledby="problems-heading" className="mt-20 sm:mt-28">
+      <section aria-labelledby="problems-heading" className="mt-14 sm:mt-28">
         <SectionIntro
           eyebrow="The problem"
           title="Expansion teams lack a consistent way to screen markets"
@@ -127,7 +108,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="method-heading" className="mt-20 rounded-[2rem] border border-brand-violet/10 bg-white p-5 shadow-sm sm:mt-24 sm:p-8">
+      <section aria-labelledby="method-heading" className="mt-14 rounded-[1.5rem] border border-brand-violet/10 bg-white p-4 shadow-sm sm:mt-24 sm:rounded-[2rem] sm:p-8">
         <SectionIntro
           eyebrow="Clear steps, visible limits"
           title="How InclusiFin works"
@@ -145,7 +126,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <section aria-labelledby="audience-heading" className="mt-20 sm:mt-24">
+      <section aria-labelledby="audience-heading" className="mt-14 sm:mt-24">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">Who InclusiFin is made for</p>
@@ -166,56 +147,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="screening-tool" aria-labelledby="screening-heading" className="mt-20 scroll-mt-6 sm:mt-24">
+      <section id="screening-tool" aria-labelledby="screening-heading" className="mt-14 scroll-mt-6 sm:mt-24">
         <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-          <div className="lg:sticky lg:top-8">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">Your next step</p>
-            <h2 id="screening-heading" className="mt-2 text-3xl font-bold tracking-tight text-brand-plum sm:text-4xl">Start with your research goal.</h2>
-            <p className="mt-3 text-sm leading-6 text-brand-plum/70">Set a goal, region, income proxy and climate emphasis. The screening form works without an AI key.</p>
-            <details className="group mt-5 rounded-2xl border border-brand-violet/15 bg-white p-4">
-              <summary className="min-h-11 cursor-pointer list-none py-2 text-sm font-semibold text-brand-plum marker:hidden focus-visible:rounded-md [&::-webkit-details-marker]:hidden">
-                <span className="flex items-center justify-between gap-3">Or describe your goal in plain English (Optional AI)<span aria-hidden="true" className="text-brand-violet transition group-open:rotate-180">âŒ„</span></span>
-              </summary>
-              <div className="mt-3 border-t border-brand-violet/10 pt-4">
-                <GeminiGoalBox currentConfig={config} onConfigChange={handleConfigChange} />
-              </div>
-            </details>
-          </div>
-          <div className="rounded-[1.75rem] border border-brand-violet/10 bg-white p-4 shadow-[0_18px_60px_-36px_rgba(30,17,71,0.28)] sm:p-7">
-            <GuidedGoalForm config={config} onChange={handleConfigChange} />
-            <button
-              type="button"
-              onClick={findMarkets}
-              className="mt-5 flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-plum px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-violet focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet sm:w-auto"
-            >
-              Build my shortlist
-            </button>
-          </div>
+          <ScreeningWorkspace />
         </div>
       </section>
 
-      <section aria-labelledby="scope-heading" className="mt-16 rounded-[1.75rem] border border-brand-coral/25 bg-brand-coral/10 p-5 sm:mt-20 sm:p-8">
+      <section aria-labelledby="scope-heading" className="mt-12 rounded-[1.5rem] border border-brand-coral/25 bg-brand-coral/10 p-4 sm:mt-20 sm:rounded-[1.75rem] sm:p-8">
         <div className="max-w-3xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">What this can and cannot tell you</p>
           <h2 id="scope-heading" className="mt-2 text-2xl font-bold tracking-tight text-brand-plum">A benchmark for the first screen</h2>
           <p className="mt-3 text-sm leading-6 text-brand-plum/75">
-            Headroom did not explain later growth in backtests beyond catch-up from low starting levels. Treat the comparison as a benchmark for deciding what to research next. The modelâ€™s typical miss is about {formatWhole((metaData.error_bands_as_factors["50%"] - 1) * 100)}%; results need careful interpretation.
+            Headroom did not explain later growth in backtests beyond catch-up from low starting levels. Treat the comparison as a benchmark for deciding what to research next. The model&apos;s typical miss is about {formatWhole((metaData.error_bands_as_factors["50%"] - 1) * 100)}%; results need careful interpretation.
           </p>
         </div>
-        <ul className="mt-6 grid gap-3 text-sm leading-6 text-brand-plum/75 md:grid-cols-2">
-          <ScopeItem>{formatWhole(metaData.countries_with_borrower_data)} countries have borrower data, including {westAfricaCount} in West Africa, covering 2019â€“2024.</ScopeItem>
+        <ul className="mt-6 grid gap-3 text-sm leading-6 text-brand-plum/75 sm:grid-cols-2">
+          <ScopeItem>{formatWhole(metaData.countries_with_borrower_data)} countries have borrower data, including {westAfricaCount} in West Africa, covering 2019-2024.</ScopeItem>
           <ScopeItem>Income bands are proxies based on GDP per person, not official income classifications.</ScopeItem>
           <ScopeItem>Renewable energy share includes traditional fuels.</ScopeItem>
           <ScopeItem>Country-level comparisons do not account for competitors, local rules, currency risk or individual borrower underwriting.</ScopeItem>
         </ul>
       </section>
-    </main>
+    </div>
   );
 }
 
 function StatPill({ value, label }: { value: string; label: string }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-brand-violet/10 bg-white/85 px-3 py-3 shadow-sm sm:px-4">
+    <div className="min-w-0 rounded-2xl border border-brand-violet/10 bg-white/85 px-3 py-3 shadow-sm last:col-span-2 sm:last:col-span-1 sm:px-4">
       <p className="text-lg font-bold leading-6 text-brand-plum">{value}</p>
       <p className="mt-1 text-[11px] leading-4 text-brand-plum/60">{label}</p>
     </div>

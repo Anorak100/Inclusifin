@@ -1,75 +1,49 @@
 # InclusiFin
 
-**Market Screening for Financial Inclusion & Sustainable Finance**
+**Inclusive Financial Solutions**
 
-> Built for the **10Alytics Global Hackathon 2026 — Finance Track**
+InclusiFin is a B2B market-screening and benchmark intelligence system for
+financial expansion and sustainability screening. It compares observed
+borrower access with peer economies, adds climate context, and helps teams
+build a research shortlist. Results are country-level benchmarks, not lending
+decisions or evidence of future growth.
 
-InclusiFin is an institutional market research tool for fintechs, banks, impact investors, development banks, donors, NGOs, governments, and regulators. Financial institutions can use it to screen markets; development partners and public bodies can use the same country benchmarks to guide program and policy research. It compares observed borrower accounts with peer benchmarks and groups markets into evidence tiers to help teams decide what to research next. These comparisons are not evidence of future growth and do not recommend where to invest.
+## Local development
 
-## 🚀 Quick Start
+Requirements: Node.js 20.9 or later (the minimum supported by the installed Next.js version).
 
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000).
 
-## 📁 Project Structure
+## Production build
 
-```
-inclusifin/
-├── data/app_data/             # Canonical, committed app JSON artifacts
-├── pipeline/                  # Research data preparation
-│   ├── build_web_data.py      # Builds app data from research inputs
-│   └── requirements.txt
-├── src/
-│   ├── app/                   # Next.js App Router pages
-│   │   ├── page.tsx           # Market Entry Scorecard
-│   │   ├── country/[iso3]/    # Country Deep-Dive
-│   │   └── methodology/       # Model limits and formulas
-│   ├── components/            # React components
-│   ├── lib/                   # Scoring engine, simulator, types
-│   └── data/                  # App copies of the committed JSON artifacts
-└── data/raw/                  # Research input data
+```bash
+npm ci
+npm run build
+npm run start
 ```
 
-`data/app_data/*.json` is the canonical app data. The corresponding files in
-`src/data/` must match; CI checks that they stay synchronized. The app runs from
-these committed artifacts and does not need the Python pipeline at startup.
+The project uses Next.js App Router and can be deployed to Vercel with the
+default Next.js framework settings. The build does not require the research
+pipeline or a Gemini API key.
 
-The guided goal form is deterministic and requires no AI API key. The optional
-Gemini goal box translates natural-language goals into the same validated form
-settings; the deterministic scoring engine still computes the shortlist. To
-enable Gemini locally, set `GEMINI_API_KEY` in `.env`. Keep the key server-side
-and never prefix it with `NEXT_PUBLIC_`. Without a key, use the guided form as
-usual. InclusiFin is designed for organizational research teams rather than
-individual consumers.
+The guided screening form and deterministic shortlist work without AI. To
+enable the optional Gemini goal assistant in a deployment, add
+`GEMINI_API_KEY` as a server-side environment variable for the relevant
+environments in the hosting platform. Do not use a `NEXT_PUBLIC_` prefix or
+commit the key. `.env.example` documents the variable for local setup.
 
-## 📊 Data Sources
+## Project data
 
-- **IMF Financial Access Survey (FAS):** Depositors & borrowers per 1,000 adults
-- **IMF World Economic Outlook (WEO):** GDP per capita, growth, unemployment
-- **IMF Climate-Driven INFORM Risk:** Climate hazard, vulnerability, coping capacity
-- **IMF-Adapted ND-GAIN Index:** Climate readiness scores
-- **World Bank WDI:** Mobile subscriptions, internet users, CO₂, renewable energy
+`data/app_data/*.json` contains the canonical app data. Matching files in
+`src/data/` are committed copies used by the application. The app uses these
+artifacts at runtime and does not rebuild the model.
 
-## ⚠️ Limitations
-
-- **Accounts ≠ People:** Borrower data counts reported accounts per 1,000 adults, not unique individuals.
-- **Benchmark, Not Growth Signal:** Headroom did not predict later growth beyond the catch-up effect from low starting levels in the backtest. Treat it as a benchmark, not evidence that growth will follow.
-- **Large Scenario Error:** About half of what-if estimates miss by more than ~57%. Scenario coefficients describe differences between countries; they are not proven causes or evidence of what future changes will cause.
-- **Possible Is Not Proof:** The possible tier begins beyond the 50% error band; chance alone can reach that threshold about half the time.
-- **Uneven Coverage:** Borrower data covers 103 countries from 2019–2024; only 9 are in West Africa. Coverage and number of years vary by country.
-- **Country-Level Granularity:** Results do not assess individual customers, competitors, regulation, currency risk, or local operating conditions.
-
-## 🏗️ Tech Stack
-
-- **Framework:** Next.js (App Router, TypeScript)
-- **Styling:** Tailwind CSS + Lucide icons
-- **Charts:** Recharts
-- **AI:** Google Gemini API (`@google/genai`)
-- **Data Pipeline:** Python (pandas, scikit-learn, numpy)
+The data covers borrower access alongside macroeconomic, digital access, and
+climate indicators. Borrower counts are accounts per 1,000 adults, not unique
+people. Ranges describe typical peer benchmarks. Country-level results do not
+account for individual customers, competitors, local rules, or currency risk.
