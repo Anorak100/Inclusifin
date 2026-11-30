@@ -1,5 +1,5 @@
 {
- "what_it_is": "Differences between countries, not proven causes. Not a forecast.",
+ "what_it_is": "Differences between countries, not proven causes or evidence of what future changes will cause.",
  "target_scale": "log1p(borrowers per 1,000 adults)",
  "r2_unseen_countries": 0.642,
  "coef_per_unit": {

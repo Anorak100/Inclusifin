@@ -38,43 +38,17 @@ jobs:
           # Build must succeed without secrets; Gemini is Path B only.
           GEMINI_API_KEY: ""
 
-  pipeline:
-    name: Data Pipeline
+  data:
+    name: App Data Consistency
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: pipeline/requirements.txt
-
-      - name: Install Python dependencies
-        run: pip install -r pipeline/requirements.txt
-
-      - name: Run data pipeline
-        run: python pipeline/build_web_data.py
-
-      - name: Check generated artifacts exist
+      - name: Check app data copies match canonical artifacts
         run: |
-          test -f src/data/countries.json
-          test -f src/data/model_meta.json
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          countries = json.loads(Path("src/data/countries.json").read_text(encoding="utf-8"))
-          meta = json.loads(Path("src/data/model_meta.json").read_text(encoding="utf-8"))
-
-          assert isinstance(countries, list) and len(countries) > 0, "countries.json empty"
-          assert "NGA" in {c["iso3"] for c in countries}, "Nigeria missing from countries.json"
-          assert "targets" in meta and "borrowers" in meta["targets"], "borrower model meta missing"
-          assert "simulatorCoefficients" in meta, "simulator coefficients missing"
-
-          print(f"OK: {len(countries)} countries, panelDerived={meta.get('panelDerived')}")
-          PY
+          for artifact in countries goal_spec meta slider_model; do
+            cmp "data/app_data/${artifact}.json" "src/data/${artifact}.json"
+          done

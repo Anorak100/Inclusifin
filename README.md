@@ -12,13 +12,6 @@ InclusiFin is a country-level research screening tool for banks, fintech lenders
 # Install dependencies
 npm install
 
-# Generate data artifacts (requires Python 3.10+)
-cd pipeline && pip install -r requirements.txt && python build_web_data.py && cd ..
-
-# Set up environment (optional — for AI goal box)
-cp .env.example .env.local
-# Add your GEMINI_API_KEY to .env.local
-
 # Run development server
 npm run dev
 ```
@@ -29,25 +22,26 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ```
 inclusifin/
-├── pipeline/                  # Python data prep & JSON export
-│   ├── build_web_data.py      # Merge CSVs → src/data/*.json
+├── data/app_data/             # Canonical, committed app JSON artifacts
+├── pipeline/                  # Research data preparation
+│   ├── build_web_data.py      # Builds app data from research inputs
 │   └── requirements.txt
 ├── src/
 │   ├── app/                   # Next.js App Router pages
 │   │   ├── page.tsx           # Market Entry Scorecard
 │   │   ├── country/[iso3]/    # Country Deep-Dive
-│   │   ├── methodology/       # Model validation & formulas
-│   │   └── api/goal/          # Gemini API route
+│   │   └── methodology/       # Model limits and formulas
 │   ├── components/            # React components
 │   ├── lib/                   # Scoring engine, simulator, types
-│   └── data/                  # Generated JSON (committed for Vercel)
-└── data/raw/                  # Input CSVs (at repo root level)
+│   └── data/                  # App copies of the committed JSON artifacts
+└── data/raw/                  # Research input data
 ```
 
-## 🧮 Two User Entry Paths
+`data/app_data/*.json` is the canonical app data. The corresponding files in
+`src/data/` must match; CI checks that they stay synchronized. The app runs from
+these committed artifacts and does not need the Python pipeline at startup.
 
-1. **Path A — Guided Goal Form:** Select presets, regions, income groups, and weights. Always works, no API key required.
-2. **Path B — Natural-Language Goal Box:** Type a plain-English goal. Gemini extracts structured settings, runs the deterministic engine, and generates a grounded summary.
+The guided goal form is deterministic and requires no AI API key.
 
 ## 📊 Data Sources
 
@@ -60,8 +54,8 @@ inclusifin/
 ## ⚠️ Limitations
 
 - **Accounts ≠ People:** Borrower data counts reported accounts per 1,000 adults, not unique individuals.
-- **Benchmark, Not Growth Signal:** Headroom did not predict later growth beyond the catch-up effect from low starting levels in the backtest.
-- **Large Scenario Error:** About half of what-if estimates miss by more than ~57%. Scenarios describe cross-country patterns, not causes or expected real-world outcomes.
+- **Benchmark, Not Growth Signal:** Headroom did not predict later growth beyond the catch-up effect from low starting levels in the backtest. Treat it as a benchmark, not evidence that growth will follow.
+- **Large Scenario Error:** About half of what-if estimates miss by more than ~57%. Scenario coefficients describe differences between countries; they are not proven causes or evidence of what future changes will cause.
 - **Possible Is Not Proof:** The possible tier begins beyond the 50% error band; chance alone can reach that threshold about half the time.
 - **Uneven Coverage:** Borrower data covers 103 countries from 2019–2024; only 9 are in West Africa. Coverage and number of years vary by country.
 - **Country-Level Granularity:** Results do not assess individual customers, competitors, regulation, currency risk, or local operating conditions.

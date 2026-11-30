@@ -146,8 +146,8 @@
 
 - [x] Remove `GoalBox` + `/api/goal`; AI remains optional after core MVP
 - [x] Rewrite `methodology/page.tsx` for headroom, tiers, and error bands
-- [ ] Fix CI pipeline job if it still expects deleted `opportunity_gap_*.csv` / old `build_web_data` contract
-- [ ] Update `README.md` for app_data + wording rules
+- [x] Fix CI pipeline job if it still expects deleted `opportunity_gap_*.csv` / old `build_web_data` contract
+- [x] Update `README.md` for app_data + wording rules
 - [x] Delete dead imports and old-schema UI/API surfaces
 
 ---
