@@ -59,10 +59,10 @@ export default function GuidedGoalForm({
   return (
     <section
       aria-labelledby="goal-form-heading"
-      className="rounded-[1.75rem] border border-brand-violet/10 bg-white p-5 shadow-[0_18px_60px_-36px_rgba(30,17,71,0.28)] sm:p-7"
+      className="rounded-[1.5rem] border border-brand-violet/10 bg-white p-4 shadow-[0_18px_60px_-36px_rgba(30,17,71,0.28)] sm:rounded-[1.75rem] sm:p-7"
     >
-      <div className="mb-6 flex items-start gap-4">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-plum text-brand-gold">
+      <div className="mb-5 flex items-start gap-3 sm:mb-6 sm:gap-4">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-plum text-brand-gold sm:h-11 sm:w-11">
           <SlidersHorizontal aria-hidden="true" className="h-5 w-5" />
         </span>
         <div>
@@ -71,7 +71,7 @@ export default function GuidedGoalForm({
           </p>
           <h2
             id="goal-form-heading"
-            className="mt-1 text-xl font-bold tracking-tight text-brand-plum"
+            className="mt-1 text-lg font-bold tracking-tight text-brand-plum sm:text-xl"
           >
             Set your screening brief
           </h2>
@@ -81,7 +81,7 @@ export default function GuidedGoalForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 sm:gap-y-5">
         <FormField label="Goal type" htmlFor="goal-type">
           <div className="relative">
             <select

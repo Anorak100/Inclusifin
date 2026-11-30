@@ -97,8 +97,8 @@ export default function MarketRankingTable({
               aria-labelledby={`tier-heading-${tier}`}
               className={`overflow-hidden rounded-[1.5rem] border ${presentation.className}`}
             >
-              <header className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-plum/10 px-4 py-4 sm:px-5">
-                <div className="flex items-center gap-3">
+              <header className="flex flex-wrap items-center justify-between gap-2 border-b border-brand-plum/10 px-3 py-3 sm:gap-3 sm:px-5 sm:py-4">
+                <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                   <h3 id={`tier-heading-${tier}`}>
                     <MarketTierBadge tier={tier} />
                   </h3>
@@ -122,7 +122,7 @@ export default function MarketRankingTable({
                 )}
               </header>
 
-              <ul className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-2">
+              <ul className="grid min-w-0 grid-cols-1 gap-3 p-2.5 sm:grid-cols-2 sm:p-4 xl:grid-cols-2">
                 {tierMarkets.map((market) => {
                   const direction =
                     DIRECTION_PRESENTATION[market.direction];
@@ -130,10 +130,10 @@ export default function MarketRankingTable({
 
                   return (
                     <li key={market.iso3}>
-                      <article className="h-full rounded-2xl border border-brand-plum/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-brand-violet/25 hover:shadow-[0_16px_40px_-26px_rgba(30,17,71,0.35)] sm:p-5">
-                        <div className="flex items-start justify-between gap-3">
+                      <article className="h-full min-w-0 rounded-2xl border border-brand-plum/10 bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-brand-violet/25 hover:shadow-[0_16px_40px_-26px_rgba(30,17,71,0.35)] sm:p-5">
+                        <div className="flex min-w-0 items-start justify-between gap-2 sm:gap-3">
                           <div>
-                            <h4 className="font-bold text-brand-plum">
+                            <h4 className="break-words font-bold text-brand-plum">
                               <Link
                                 href={`/country/${market.iso3}`}
                                 className="rounded-sm underline decoration-transparent underline-offset-4 transition hover:text-brand-violet hover:decoration-current"
@@ -145,7 +145,7 @@ export default function MarketRankingTable({
                               {market.iso3}
                             </p>
                           </div>
-                          <span className="inline-flex max-w-44 items-center gap-1.5 rounded-full bg-brand-lavender px-2.5 py-1.5 text-right text-[11px] font-semibold leading-4 text-brand-plum/70">
+                          <span className="inline-flex max-w-[48%] shrink-0 items-center gap-1 rounded-full bg-brand-lavender px-2 py-1.5 text-left text-[10px] font-semibold leading-4 text-brand-plum/70 sm:max-w-44 sm:gap-1.5 sm:px-2.5 sm:text-right sm:text-[11px]">
                             <DirectionIcon
                               aria-hidden="true"
                               className="h-4 w-4 shrink-0"
@@ -158,17 +158,17 @@ export default function MarketRankingTable({
                           {market.reason}
                         </p>
 
-                        <div className="mt-5 rounded-2xl bg-brand-lavender/65 px-4 py-3.5">
-                          <div className="flex items-baseline justify-between gap-3">
-                            <span className="text-xs font-medium text-brand-plum/60">
+                        <div className="mt-4 rounded-2xl bg-brand-lavender/65 px-3 py-3 sm:mt-5 sm:px-4 sm:py-3.5">
+                          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-1">
+                            <span className="text-[11px] font-medium leading-5 text-brand-plum/60 sm:text-xs">
                               Actual · per 1,000 adults
                             </span>
-                            <span className="text-lg font-bold tabular-nums text-brand-plum">
+                            <span className="text-right text-base font-bold tabular-nums text-brand-plum sm:text-lg">
                               {market.actual.toFixed(1)}
                             </span>
                           </div>
-                          <div className="mt-3 flex items-start justify-between gap-3 border-t border-brand-violet/10 pt-3">
-                            <span className="text-xs font-medium text-brand-plum/60">
+                          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-1 border-t border-brand-violet/10 pt-3">
+                            <span className="text-[11px] font-medium leading-5 text-brand-plum/60 sm:text-xs">
                               Typical range
                             </span>
                             <span className="text-right text-sm font-bold tabular-nums text-brand-plum">
@@ -179,14 +179,14 @@ export default function MarketRankingTable({
                               </span>
                             </span>
                           </div>
-                          <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-brand-violet/10 pt-3">
-                            <span className="text-xs font-medium text-brand-plum/60">
+                          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-1 border-t border-brand-violet/10 pt-3">
+                            <span className="text-[11px] font-medium leading-5 text-brand-plum/60 sm:text-xs">
                               Headroom vs peers
                             </span>
-                            <span className="text-sm font-bold tabular-nums text-brand-violet">
+                            <span className="text-right text-sm font-bold tabular-nums text-brand-violet">
                               {market.headroom > 0 ? "+" : ""}
                               {formatRounded(market.headroom)}
-                              <span className="ml-1 text-[10px] font-medium text-brand-plum/50">
+                              <span className="block text-[10px] font-medium leading-4 text-brand-plum/50">
                                 borrowers / 1,000 adults
                               </span>
                             </span>

@@ -12,7 +12,7 @@ export default function LimitsBanner() {
   return (
     <aside
       aria-labelledby="limits-heading"
-      className="overflow-hidden rounded-[1.75rem] border border-brand-gold/45 bg-[#fff9e8]"
+      className="overflow-hidden rounded-[1.5rem] border border-brand-gold/45 bg-[#fff9e8] sm:rounded-[1.75rem]"
     >
       <div className="flex items-start gap-4 border-b border-brand-gold/35 px-5 py-5 sm:px-7">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold/50 text-brand-plum">
@@ -31,7 +31,7 @@ export default function LimitsBanner() {
         </div>
       </div>
 
-      <ul className="grid gap-x-8 gap-y-5 px-5 py-5 text-sm leading-6 text-brand-plum/75 sm:grid-cols-2 sm:px-7 sm:py-6">
+      <ul className="grid gap-x-8 gap-y-4 px-4 py-4 text-sm leading-6 text-brand-plum/75 sm:grid-cols-2 sm:gap-y-5 sm:px-7 sm:py-6">
         <Limitation>
           <strong className="text-brand-plum">Accounts aren’t people.</strong>{" "}
           Borrower data counts reported accounts per 1,000 adults; one person
@@ -78,7 +78,7 @@ export default function LimitsBanner() {
         </Limitation>
       </ul>
 
-      <div className="flex items-start gap-2 border-t border-brand-gold/35 bg-white/45 px-5 py-4 text-xs leading-5 text-brand-plum/65 sm:px-7">
+      <div className="flex items-start gap-2 border-t border-brand-gold/35 bg-white/45 px-4 py-4 text-xs leading-5 text-brand-plum/65 sm:px-7">
         <Info
           aria-hidden="true"
           className="mt-0.5 h-4 w-4 shrink-0 text-brand-violet"
