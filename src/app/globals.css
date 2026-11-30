@@ -19,7 +19,7 @@
   --color-brand-coral: var(--brand-coral);
   --color-brand-gold: var(--brand-gold);
   --color-brand-lavender: var(--brand-lavender);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-inter, system-ui), system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -33,10 +33,11 @@ html {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 10% 0%, rgb(91 46 224 / 6%), transparent 32rem),
+    radial-gradient(ellipse at 15% -5%, rgb(91 46 224 / 0.07), transparent 42rem),
+    radial-gradient(ellipse at 85% 15%, rgb(255 111 89 / 0.04), transparent 36rem),
     var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -48,6 +49,49 @@ body {
 :focus-visible {
   outline: 3px solid var(--brand-violet);
   outline-offset: 3px;
+}
+
+/* ── Gradient text ── */
+.text-gradient {
+  color: var(--brand-plum);
+  background: linear-gradient(135deg, var(--brand-plum) 0%, var(--brand-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animations ── */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.75; }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

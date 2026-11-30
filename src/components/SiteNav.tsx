@@ -16,7 +16,11 @@ const NAV_LINKS = [
 ];
 
 function linkClass(active: boolean) {
-  return `flex min-h-11 items-center rounded-full px-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet ${active ? "bg-white text-brand-plum" : "text-brand-plum/75 hover:bg-white hover:text-brand-plum"}`;
+  return `relative flex min-h-10 items-center rounded-lg px-3.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet ${
+    active
+      ? "bg-brand-plum text-white shadow-sm"
+      : "text-brand-plum/75 hover:bg-white hover:text-brand-plum"
+  }`;
 }
 
 export default function SiteNav() {
