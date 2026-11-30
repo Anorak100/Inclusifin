@@ -11,7 +11,15 @@ import MarketTierBadge from "@/components/MarketTierBadge";
 import { ArrowLeft, ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 const countries = countriesData as CountryRecord[];
-const sliderModel = sliderModelData as SliderModel;
+const sliderModel = {
+  ...sliderModelData,
+  bounds: Object.fromEntries(
+    Object.entries(sliderModelData.bounds).map(([key, [min, max]]) => [
+      key,
+      [min, max] as [number | null, number | null],
+    ])
+  ),
+} satisfies SliderModel;
 
 const INCOME_BAND_LABELS: Record<CountryRecord["income_band"], string> = {
   low: "Low income proxy",

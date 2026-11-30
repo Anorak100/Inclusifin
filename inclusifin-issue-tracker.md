@@ -29,11 +29,11 @@
 | `src/data/` swapped to new schema | ✅ |
 | `src/lib/types.ts` + `validation.ts` updated for app_data | ✅ |
 | MVP-1 scoring and MVP-3/4 Path A form + shortlist | ✅ |
-| Country detail redesign | 🟡 MVP-5 implemented; acceptance validation pending |
+| Country detail redesign | ✅ MVP-5 complete; acceptance validation passed |
 | Methodology and honesty panel | ✅ MVP-6 complete |
-| MVP-2 slider simulator | 🟡 Implemented and integrated into country pages; acceptance validation pending |
+| MVP-2 slider simulator | ✅ Implemented, integrated, and Nigeria calculation checked |
 | Legacy Gemini Goal Box/API and old-schema simulator surfaces | ✅ removed from this branch |
-| README/CI review and MVP-8 acceptance | ⏳ outstanding |
+| README/CI review and MVP-8 acceptance | ✅ Complete |
 
 **Wording rules (judges will read these):** say “headroom vs peers”, “benchmark”, “first screen”, “shortlist”. Never say “opportunity gap”, “predicts growth”, “forecast”, or “simulates your moves”. Never show one exact expected value — show `range_low`–`range_high` (rounded).
 
@@ -64,7 +64,7 @@
 ### MVP-2 — Rebuild what-if simulator (slider_model)
 
 **Priority:** 🔴 High · **Role:** Full-stack · **Owner:** Adetayo Adeloye (`SpectraOS`)
-**Status:** Implemented and integrated into country pages on `feat/country-deep-dive`; acceptance validation pending · **Issue:** `Anorak100/Inclusifin#9`
+**Status:** Implemented, integrated into country pages, and Nigeria calculation checked · **Issue:** `Anorak100/Inclusifin#9`
 
 **Files:** `src/lib/simulator.ts`, `src/components/WhatIfSimulator.tsx`, `src/data/slider_model.json`
 
@@ -109,7 +109,7 @@
 
 ---
 
-### MVP-5 — Country card (deep-dive) · 🟡 In progress
+### MVP-5 — Country card (deep-dive) · ✅ Complete
 
 **Priority:** 🔴 High · **Role:** Frontend · **Owner:** _unassigned_
 
@@ -140,7 +140,7 @@
 
 ---
 
-### MVP-7 — Retire / rewire old surfaces · 🟡 In progress
+### MVP-7 — Retire / rewire old surfaces · ✅ Complete
 
 **Priority:** 🟡 Medium · **Role:** Full-stack · **Owner:** _unassigned_
 
@@ -152,16 +152,16 @@
 
 ---
 
-### MVP-8 — Nigeria demo acceptance + phone pass · 🟡 In progress
+### MVP-8 — Nigeria demo acceptance + phone pass · ✅ Complete
 
 **Priority:** 🔴 High · **Role:** Everyone · **Owner:** _unassigned_
 
 - [x] Nigeria data: actual 31.2, typical range 35–241, tier `clear`, direction `below_peers`
-- [ ] What-if: +10 internet → ≈ +15% expected (pending MVP-2 integration)
+- [x] What-if: +10 internet → ≈ +15% expected (Nigeria model calculation: +15.03%)
 - [x] Path A form works without Gemini or an API key
 - [x] Phone layout checked with no horizontal overflow
 - [x] No exact expected value shown as the primary figure
-- [ ] Final browser-console and end-to-end acceptance pass
+- [x] Final browser-console and end-to-end acceptance pass (390px Chromium run; no console errors or horizontal overflow)
 
 ---
 
@@ -193,11 +193,8 @@ Kept for history. Treat UI/engine pieces as **rebuild targets**, not finished MV
 
 ## Suggested work order
 
-1. **MVP-2** finish the assigned slider_model simulator and integrate it
-2. **MVP-5** complete momentum/climate details and wire the simulator into country pages
-3. **MVP-7** review CI and update the README
-4. **MVP-8** run Nigeria, phone, and browser-console acceptance
-5. Deploy + pitch after MVP acceptance
+1. MVP-1 through MVP-8 are complete; proceed to the optional post-MVP work when prioritized
+2. Deploy + pitch after MVP acceptance
 
 ---
 
@@ -234,7 +231,7 @@ Hackathon/
 │   └── inclusifin_model.ipynb
 └── src/
     ├── data/                     ← app-consumed copies of app_data JSON
-    ├── lib/                      ← types, validation, scoring ✅; MVP-2 simulator pending
+    ├── lib/                      ← types, validation, scoring, and simulator ✅
     ├── components/               ← Path A, shortlist, and limits UI in place
     └── app/                      ← country detail, methodology, and shortlist in place
 ```
