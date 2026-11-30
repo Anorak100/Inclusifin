@@ -5,9 +5,9 @@ import Image from "next/image";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "InclusiFin — Financial inclusion market screening",
+  title: "InclusiFin — Institutional financial inclusion market screening",
   description:
-    "Screen financial inclusion markets with transparent country-level benchmarks, evidence tiers, and climate context.",
+    "Country-level market screening for fintechs, banks, development banks, donors, NGOs, governments, and regulators.",
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="flex min-h-screen flex-col text-brand-plum">
         <header className="sticky top-0 z-50 border-b border-brand-violet/10 bg-brand-lavender/95 backdrop-blur-xl">
-          <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
             <Link href="/" aria-label="InclusiFin home" className="shrink-0">
               <Image
                 src="/inclusifin-lockup.svg"
@@ -27,24 +27,26 @@ export default function RootLayout({
                 width={404}
                 height={74}
                 unoptimized
-                className="h-6 w-auto sm:h-10"
+                className="h-7 w-auto sm:h-10"
               />
             </Link>
             <nav
               aria-label="Primary navigation"
-              className="flex items-center gap-0"
+              className="flex shrink-0 items-center gap-1"
             >
               <Link
                 href="/"
-                className="whitespace-nowrap rounded-full px-1.5 py-2 text-[10px] font-semibold text-brand-plum/75 transition hover:bg-white hover:text-brand-violet sm:px-4 sm:text-sm"
+                className="whitespace-nowrap rounded-full px-2 py-2.5 text-xs font-semibold text-brand-plum/75 transition hover:bg-white hover:text-brand-violet sm:px-4 sm:py-2 sm:text-sm"
               >
-                Shortlist
+                <span className="sm:hidden">Markets</span>
+                <span className="hidden sm:inline">Shortlist</span>
               </Link>
               <Link
                 href="/methodology"
-                className="whitespace-nowrap rounded-full px-1.5 py-2 text-[10px] font-semibold text-brand-plum/75 transition hover:bg-white hover:text-brand-violet sm:px-4 sm:text-sm"
+                className="whitespace-nowrap rounded-full px-2 py-2.5 text-xs font-semibold text-brand-plum/75 transition hover:bg-white hover:text-brand-violet sm:px-4 sm:py-2 sm:text-sm"
               >
-                How it works
+                <span className="sm:hidden">Method</span>
+                <span className="hidden sm:inline">How it works</span>
               </Link>
             </nav>
           </div>
@@ -75,8 +77,8 @@ export default function RootLayout({
                   />
                 </Link>
                 <p className="mt-4 max-w-xs text-sm leading-6 text-white/70">
-                  Country-level market screening for financial inclusion
-                  research.
+                  Country-level market screening for financial institutions,
+                  development partners, and public agencies.
                 </p>
               </div>
 
@@ -118,8 +120,8 @@ export default function RootLayout({
             </div>
 
             <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
-              <p>InclusiFin · Financial inclusion market screening</p>
-              <p>Country-level research only · Not investment advice</p>
+              <p>InclusiFin · Institutional financial inclusion market screening</p>
+              <p>For organizational research · Not investment advice</p>
             </div>
           </div>
         </footer>

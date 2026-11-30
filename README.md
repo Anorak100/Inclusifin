@@ -4,7 +4,7 @@
 
 > Built for the **10Alytics Global Hackathon 2026 — Finance Track**
 
-InclusiFin is a country-level research screening tool for banks, fintech lenders, and impact investors. It compares observed borrower accounts with peer benchmarks and groups markets into evidence tiers to help teams decide what to research next. These comparisons are not evidence of future growth and do not recommend where to invest.
+InclusiFin is an institutional market research tool for fintechs, banks, impact investors, development banks, donors, NGOs, governments, and regulators. Financial institutions can use it to screen markets; development partners and public bodies can use the same country benchmarks to guide program and policy research. It compares observed borrower accounts with peer benchmarks and groups markets into evidence tiers to help teams decide what to research next. These comparisons are not evidence of future growth and do not recommend where to invest.
 
 ## 🚀 Quick Start
 
@@ -41,7 +41,7 @@ inclusifin/
 `src/data/` must match; CI checks that they stay synchronized. The app runs from
 these committed artifacts and does not need the Python pipeline at startup.
 
-The guided goal form is deterministic and requires no AI API key.
+The guided goal form is deterministic and requires no AI API key. InclusiFin is designed for organizational research teams rather than individual consumers.
 
 ## 📊 Data Sources
 
@@ -62,7 +62,7 @@ The guided goal form is deterministic and requires no AI API key.
 
 ## 🏗️ Tech Stack
 
-- **Framework:** Next.js 14+ (App Router, TypeScript)
+- **Framework:** Next.js (App Router, TypeScript)
 - **Styling:** Tailwind CSS + Lucide icons
 - **Charts:** Recharts
 - **AI:** Google Gemini API (`@google/genai`)
