@@ -41,7 +41,13 @@ inclusifin/
 `src/data/` must match; CI checks that they stay synchronized. The app runs from
 these committed artifacts and does not need the Python pipeline at startup.
 
-The guided goal form is deterministic and requires no AI API key. InclusiFin is designed for organizational research teams rather than individual consumers.
+The guided goal form is deterministic and requires no AI API key. The optional
+Gemini goal box translates natural-language goals into the same validated form
+settings; the deterministic scoring engine still computes the shortlist. To
+enable Gemini locally, set `GEMINI_API_KEY` in `.env`. Keep the key server-side
+and never prefix it with `NEXT_PUBLIC_`. Without a key, use the guided form as
+usual. InclusiFin is designed for organizational research teams rather than
+individual consumers.
 
 ## 📊 Data Sources
 

@@ -1,132 +1,149 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
-import type { GoalConfig, CountryRecord, ScoredMarket } from "@/lib/types";
+import { useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import type { CountryRecord, GoalConfig } from "@/lib/types";
 import { DEFAULT_GOAL_CONFIG } from "@/lib/validation";
-import { rankMarkets } from "@/lib/scoring";
+import { formatRange } from "@/lib/presentation";
 import GuidedGoalForm from "@/components/GuidedGoalForm";
-import MarketRankingTable from "@/components/MarketRankingTable";
-import LimitsBanner from "@/components/LimitsBanner";
+import GeminiGoalBox from "@/components/GeminiGoalBox";
+import RangeBar from "@/components/RangeBar";
+import MarketTierBadge from "@/components/MarketTierBadge";
 import countriesData from "@/data/countries.json";
-import metaData from "@/data/meta.json";
-import sliderModelData from "@/data/slider_model.json";
+
+const countries = countriesData as CountryRecord[];
+const nigeria = countries.find((country) => country.iso3 === "NGA");
 
 export default function HomePage() {
-  const countries = countriesData as CountryRecord[];
-  const meta = metaData;
+  const router = useRouter();
   const [config, setConfig] = useState<GoalConfig>(DEFAULT_GOAL_CONFIG);
 
-  const markets: ScoredMarket[] = useMemo(
-    () => rankMarkets(countries, config),
-    [countries, config]
-  );
-
-  const handleFormChange = useCallback((newConfig: GoalConfig) => {
-    setConfig(newConfig);
+  const handleConfigChange = useCallback((nextConfig: GoalConfig) => {
+    setConfig(nextConfig);
   }, []);
 
+  function findMarkets() {
+    const query = new URLSearchParams({
+      goalType: config.goalType,
+      region: config.region,
+      incomeBand: config.incomeBand,
+      climateWeight: config.climateWeight,
+    });
+    router.push(`/shortlist?${query.toString()}`);
+  }
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-10 lg:px-8">
-      <section className="relative isolate overflow-hidden rounded-[1.5rem] bg-brand-plum px-5 py-7 text-white shadow-[0_28px_70px_-38px_rgba(30,17,71,0.65)] sm:rounded-[2rem] sm:px-10 sm:py-11">
-        <div
-          aria-hidden="true"
-          className="absolute -right-20 -top-32 -z-10 h-80 w-80 rounded-full bg-brand-violet/50 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-36 right-1/4 -z-10 h-72 w-72 rounded-full bg-brand-coral/25 blur-3xl"
-        />
-        <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-gold">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-coral" />
-            Institutional market research · B2B + B2G
-          </p>
-          <h1 className="mt-5 max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-            Compare markets before committing resources.
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
-            InclusiFin helps fintechs, banks, and impact investors screen
-            country markets.
-            Development banks, donors, NGOs, governments, and regulators can
-            use the same benchmarks to guide program and policy research.
-          </p>
-        </div>
-        <div className="mt-7 grid grid-cols-2 gap-2 sm:mt-8 sm:grid-cols-3 sm:gap-3">
-          <div className="min-w-0 rounded-2xl border border-white/15 bg-white/10 px-3 py-3 sm:px-4">
-            <p className="text-2xl font-bold text-brand-gold">
-              {meta.countries_with_borrower_data}
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-white/70">
-              countries with borrower data
-            </p>
-          </div>
-          <div className="min-w-0 rounded-2xl border border-white/15 bg-white/10 px-3 py-3 sm:px-4">
-            <p className="text-2xl font-bold text-white">
-              {Object.keys(meta.tier_rules).length}
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-white/70">evidence tiers</p>
-          </div>
-          <div className="col-span-2 min-w-0 rounded-2xl border border-white/15 bg-white/10 px-3 py-3 sm:col-span-1 sm:px-4">
-            <p className="text-2xl font-bold text-white">
-              ~{sliderModelData.typical_model_error_pct}%
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-white/70">
-              what-if error; about half of estimates miss by more
-            </p>
-          </div>
-        </div>
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <section className="max-w-3xl">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-violet">
+          InclusiFin country screening
+        </p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-brand-plum sm:text-5xl">
+          Find where to look closer.
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-brand-plum/70">
+          Compare borrower access with similar countries, then choose where to
+          research further.
+        </p>
       </section>
 
       <section
-        aria-label="Who uses InclusiFin"
-        className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:grid-cols-3 sm:gap-3"
+        aria-labelledby="goal-heading"
+        className="mt-8 max-w-3xl rounded-[1.75rem] border border-brand-violet/10 bg-white p-4 shadow-sm sm:p-7"
       >
-        <AudienceCard
-          title="Financial institutions & investors"
-          detail="Fintechs, banks, and impact investors"
-        />
-        <AudienceCard
-          title="Development partners"
-          detail="Development banks, donors, and NGOs"
-        />
-        <AudienceCard
-          className="col-span-2 sm:col-span-1"
-          title="Public institutions"
-          detail="Governments and regulators"
-        />
+        <h2 id="goal-heading" className="sr-only">
+          Set your market screening goal
+        </h2>
+        <details className="mb-5 rounded-2xl border border-brand-violet/10 bg-brand-lavender/35 p-3 sm:p-4">
+          <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-brand-plum focus-visible:rounded-md">
+            Describe your goal in a sentence (optional Gemini assist)
+          </summary>
+          <div className="mt-3">
+            <GeminiGoalBox
+              currentConfig={config}
+              onConfigChange={handleConfigChange}
+            />
+          </div>
+        </details>
+
+        <GuidedGoalForm config={config} onChange={handleConfigChange} />
+        <button
+          type="button"
+          onClick={findMarkets}
+          className="mt-5 flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-plum px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-violet focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet sm:w-auto"
+        >
+          Find markets
+        </button>
       </section>
 
-      <div className="mt-7 grid min-w-0 items-start gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[minmax(280px,0.75fr)_minmax(0,1.6fr)]">
-        <aside className="min-w-0 lg:sticky lg:top-24">
-          <GuidedGoalForm config={config} onChange={handleFormChange} />
-        </aside>
-        <div className="min-w-0">
-          <MarketRankingTable markets={markets} />
+      <section
+        aria-labelledby="steps-heading"
+        className="mt-10 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end"
+      >
+        <div>
+          <h2 id="steps-heading" className="text-xl font-bold text-brand-plum">
+            How it works in 3 steps
+          </h2>
+          <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+            {[
+              "Choose a market research goal.",
+              "Compare countries with similar economies.",
+              "Use the shortlist to decide what to research next.",
+            ].map((step, index) => (
+              <li
+                key={step}
+                className="rounded-2xl border border-brand-violet/10 bg-white p-4 text-sm leading-6 text-brand-plum/75"
+              >
+                <span className="mb-2 block text-xs font-bold text-brand-violet">
+                  0{index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
+        <Link
+          href="/how-it-works"
+          className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-brand-violet underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet"
+        >
+          How it works
+        </Link>
+      </section>
 
-      <div className="mt-10">
-        <LimitsBanner />
-      </div>
-    </div>
-  );
-}
+      {nigeria && (
+        <section aria-labelledby="sample-heading" className="mt-10 max-w-3xl">
+          <h2 id="sample-heading" className="text-xl font-bold text-brand-plum">
+            One country, as an example
+          </h2>
+          <article className="mt-4 rounded-[1.5rem] border border-brand-violet/10 bg-white p-4 shadow-sm sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-lg font-bold text-brand-plum">{nigeria.country}</h3>
+              <MarketTierBadge tier={nigeria.tier} />
+            </div>
+            <p className="mt-2 text-sm leading-6 text-brand-plum/70">
+              Similar countries have about {formatRange(nigeria.range_low, nigeria.range_high)} borrowers per 1,000 adults.
+            </p>
+            <RangeBar
+              className="mt-4"
+              actual={nigeria.actual}
+              low={nigeria.range_low}
+              high={nigeria.range_high}
+            />
+            <Link
+              href="/countries/NGA"
+              className="mt-4 inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-brand-violet underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet"
+            >
+              Open {nigeria.country} country page
+            </Link>
+          </article>
+        </section>
+      )}
 
-function AudienceCard({
-  title,
-  detail,
-  className,
-}: {
-  title: string;
-  detail: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`min-w-0 rounded-2xl border border-brand-violet/10 bg-white px-4 py-3 shadow-sm sm:px-5 sm:py-4 ${className ?? ""}`}
-    >
-      <h2 className="text-xs font-bold text-brand-plum sm:text-sm">{title}</h2>
-      <p className="mt-1 text-xs leading-5 text-brand-plum/60 sm:text-sm">{detail}</p>
+      <section
+        aria-label="Reserved space for a future global map"
+        className="mt-10 min-h-40 rounded-[1.5rem] border border-brand-violet/10 bg-white/60 sm:min-h-52"
+      />
     </div>
   );
 }

@@ -24,6 +24,15 @@ export interface GoalConfig {
   climateWeight: ClimateWeight;
 }
 
+export interface GoalApiResponse {
+  config: GoalConfig;
+  fallback: boolean;
+  outOfScope: boolean;
+  message?: string;
+  clarifyingQuestion?: string;
+  summary?: string;
+}
+
 export interface SliderBase {
   log_gdp_pc: number;
   mobile_subs_per100: number;
@@ -142,6 +151,9 @@ export interface SliderModel {
   typical_effects: Record<string, number>;
   weak_inputs: string[];
   typical_model_error_pct: number;
+  ui_bounds: {
+    income_pct_change: [number, number];
+  };
 }
 
 export interface AppMeta {

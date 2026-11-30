@@ -49,5 +49,8 @@
   "urban_pop_pct",
   "renewable_energy_pct"
  ],
- "typical_model_error_pct": 57
+ "typical_model_error_pct": 57,
+ "ui_bounds": {
+  "income_pct_change": [-50, 100]
+ }
 }

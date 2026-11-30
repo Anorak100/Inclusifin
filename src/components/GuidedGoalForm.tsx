@@ -133,7 +133,7 @@ export default function GuidedGoalForm({
         <FormField
           label="Income band"
           htmlFor="income-band"
-          note="GDP-per-person proxy, not an official World Bank classification."
+          note="Rough band based on GDP per person."
         >
           <div className="relative">
             <select
@@ -194,7 +194,7 @@ export default function GuidedGoalForm({
         <p className="text-sm leading-6 text-brand-plum/75">
           Region and income filters narrow the list. Goal and climate choices
           adjust the score; countries remain grouped, not ranked, within each
-          evidence tier. No AI service or API key is required.
+          evidence tier. You can use this form without Gemini or an API key.
         </p>
       </div>
     </section>
