@@ -66,7 +66,7 @@ export default async function CountryPage({ params }: CountryPageProps) {
       : "Ahead of peer benchmark";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+    <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-10 lg:px-8">
       <Link
         href="/"
         className="mb-6 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-brand-plum/65 transition hover:bg-brand-lavender hover:text-brand-violet"
@@ -75,8 +75,8 @@ export default async function CountryPage({ params }: CountryPageProps) {
         Back to shortlist
       </Link>
 
-      <section className="overflow-hidden rounded-[2rem] border border-brand-violet/10 bg-white shadow-[0_24px_70px_-45px_rgba(30,17,71,0.3)]">
-        <div className="bg-brand-lavender/75 px-6 py-7 sm:px-9 sm:py-9">
+      <section className="overflow-hidden rounded-[1.5rem] border border-brand-violet/10 bg-white shadow-[0_24px_70px_-45px_rgba(30,17,71,0.3)] sm:rounded-[2rem]">
+        <div className="bg-brand-lavender/75 px-5 py-6 sm:px-9 sm:py-9">
           <div className="flex flex-wrap items-center gap-2">
             <MarketTierBadge tier={country.tier} />
             <span className="rounded-full border border-brand-plum/10 bg-white/80 px-3 py-1 text-xs font-semibold text-brand-plum/65">
@@ -88,7 +88,7 @@ export default async function CountryPage({ params }: CountryPageProps) {
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">
                 Country benchmark
               </p>
-              <h1 className="mt-1 text-3xl font-bold tracking-tight text-brand-plum sm:text-4xl">
+              <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-plum sm:text-4xl">
                 {country.country}
               </h1>
               <p className="mt-3 text-sm text-brand-plum/65">
@@ -107,24 +107,27 @@ export default async function CountryPage({ params }: CountryPageProps) {
           </div>
         </div>
 
-        <div className="grid gap-3 p-4 sm:grid-cols-3 sm:p-6">
+        <div className="grid grid-cols-2 gap-2.5 p-3 sm:grid-cols-3 sm:gap-3 sm:p-6">
           <MetricCard
             label="Actual borrowers"
             value={country.actual.toFixed(1)}
             detail="per 1,000 adults"
             accent="bg-brand-plum"
+            className="min-w-0"
           />
           <MetricCard
             label="Typical peer range"
             value={`${wholeNumber.format(Math.round(country.range_low))}–${wholeNumber.format(Math.round(country.range_high))}`}
             detail="per 1,000 adults"
             accent="bg-brand-violet"
+            className="min-w-0"
           />
           <MetricCard
             label="Headroom vs peers"
             value={`${country.headroom > 0 ? "+" : ""}${wholeNumber.format(Math.round(country.headroom))}`}
             detail="borrowers per 1,000 adults"
             accent="bg-brand-coral"
+            className="col-span-2 min-w-0 sm:col-span-1"
           />
         </div>
       </section>
@@ -133,13 +136,13 @@ export default async function CountryPage({ params }: CountryPageProps) {
         <CountryCharts country={country} />
       </div>
 
-      <section className="mt-6 rounded-[1.75rem] border border-brand-violet/10 bg-white p-6 shadow-sm sm:p-8">
+      <section className="mt-5 rounded-[1.5rem] border border-brand-violet/10 bg-white p-5 shadow-sm sm:mt-6 sm:rounded-[1.75rem] sm:p-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">Longer-term context</p>
         <h2 className="mt-2 text-xl font-bold text-brand-plum">Momentum and climate indicators</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-brand-plum/65">
           Momentum compares average borrower levels in 2022–24 with 2017–19. Climate scores are percentile ranks among countries; they describe context, not lending performance.
         </p>
-        <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+        <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-3">
           <ContextMetric
             label="Borrower momentum · log change"
             value={country.momentum === null
@@ -155,7 +158,7 @@ export default async function CountryPage({ params }: CountryPageProps) {
 
       <WhatIfSimulator country={country} model={sliderModel} />
 
-      <section className="mt-6 rounded-[1.75rem] border border-brand-violet/10 bg-white p-6 shadow-sm sm:p-8">
+      <section className="mt-5 rounded-[1.5rem] border border-brand-violet/10 bg-white p-5 shadow-sm sm:mt-6 sm:rounded-[1.75rem] sm:p-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">
           Reading this result
         </p>
@@ -171,7 +174,7 @@ export default async function CountryPage({ params }: CountryPageProps) {
         </p>
       </section>
 
-      <section className="mt-6 rounded-[1.75rem] border border-brand-violet/10 bg-white p-6 shadow-sm sm:p-8">
+      <section className="mt-5 rounded-[1.5rem] border border-brand-violet/10 bg-white p-5 shadow-sm sm:mt-6 sm:rounded-[1.75rem] sm:p-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">
@@ -222,29 +225,31 @@ function MetricCard({
   value,
   detail,
   accent,
+  className,
 }: {
   label: string;
   value: string;
   detail: string;
   accent: string;
+  className?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-brand-plum/10 bg-white p-4 sm:p-5">
-      <span aria-hidden="true" className={`mb-4 block h-1 w-8 rounded-full ${accent}`} />
-      <p className="text-xs font-semibold text-brand-plum/60">{label}</p>
-      <p className="mt-1 text-2xl font-bold tracking-tight tabular-nums text-brand-plum">
+    <div className={`rounded-2xl border border-brand-plum/10 bg-white p-3 sm:p-5 ${className ?? ""}`}>
+      <span aria-hidden="true" className={`mb-2 block h-1 w-8 rounded-full sm:mb-4 ${accent}`} />
+      <p className="text-[11px] font-semibold leading-4 text-brand-plum/60 sm:text-xs">{label}</p>
+      <p className="mt-1 break-words text-xl font-bold tracking-tight tabular-nums text-brand-plum sm:text-2xl">
         {value}
       </p>
-      <p className="mt-1 text-[11px] text-brand-plum/50">{detail}</p>
+      <p className="mt-1 text-[10px] leading-4 text-brand-plum/50 sm:text-[11px]">{detail}</p>
     </div>
   );
 }
 
 function ContextMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-brand-lavender/60 p-3">
+    <div className="min-w-0 rounded-2xl bg-brand-lavender/60 p-3">
       <dt className="text-[11px] font-medium text-brand-plum/60">{label}</dt>
-      <dd className="mt-1 text-sm font-bold tabular-nums text-brand-plum">
+      <dd className="mt-1 break-words text-sm font-bold tabular-nums text-brand-plum">
         {value}
       </dd>
     </div>
