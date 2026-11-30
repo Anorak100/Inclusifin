@@ -194,7 +194,7 @@ export default function GuidedGoalForm({
         <p className="text-sm leading-6 text-brand-plum/75">
           Region and income filters narrow the list. Goal and climate choices
           adjust the score; countries remain grouped, not ranked, within each
-          evidence tier. No AI service or API key is required.
+          evidence tier. You can use this form without Gemini or an API key.
         </p>
       </div>
     </section>

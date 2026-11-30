@@ -5,6 +5,7 @@ import type { GoalConfig, CountryRecord, ScoredMarket } from "@/lib/types";
 import { DEFAULT_GOAL_CONFIG } from "@/lib/validation";
 import { rankMarkets } from "@/lib/scoring";
 import GuidedGoalForm from "@/components/GuidedGoalForm";
+import GeminiGoalBox from "@/components/GeminiGoalBox";
 import MarketRankingTable from "@/components/MarketRankingTable";
 import LimitsBanner from "@/components/LimitsBanner";
 import countriesData from "@/data/countries.json";
@@ -78,6 +79,10 @@ export default function HomePage() {
 
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(280px,0.75fr)_minmax(0,1.6fr)]">
         <aside className="lg:sticky lg:top-24">
+          <GeminiGoalBox
+            currentConfig={config}
+            onConfigChange={setConfig}
+          />
           <GuidedGoalForm config={config} onChange={handleFormChange} />
         </aside>
         <div className="min-w-0">
