@@ -46,7 +46,7 @@ const CLIMATE_WEIGHT_LABELS: Record<ClimateWeight, string> = {
 };
 
 const selectClassName =
-  "w-full appearance-none rounded-2xl border border-brand-violet/15 bg-brand-lavender/55 px-4 py-3.5 pr-10 text-sm font-medium text-brand-plum transition hover:border-brand-violet/35 focus:border-brand-violet focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-violet/15";
+  "w-full appearance-none rounded-lg border border-brand-plum/15 bg-brand-lavender/45 px-3.5 py-3 pr-10 text-sm font-medium text-brand-plum transition hover:border-brand-violet/45 focus:border-brand-violet focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-violet/15";
 
 export default function GuidedGoalForm({
   config,
@@ -57,27 +57,21 @@ export default function GuidedGoalForm({
   };
 
   return (
-    <section
-      aria-labelledby="goal-form-heading"
-      className="rounded-[1.5rem] border border-brand-violet/10 bg-white p-4 shadow-[0_18px_60px_-36px_rgba(30,17,71,0.28)] sm:rounded-[1.75rem] sm:p-7"
-    >
-      <div className="mb-5 flex items-start gap-3 sm:mb-6 sm:gap-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-plum text-brand-gold sm:h-11 sm:w-11">
+    <section aria-labelledby="goal-form-heading">
+      <div className="mb-5 flex items-start gap-3.5">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-violet/10 text-brand-violet">
           <SlidersHorizontal aria-hidden="true" className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-violet">
-            Build a shortlist
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">
+            Manual Configuration
           </p>
-          <h2
+          <h3
             id="goal-form-heading"
             className="mt-1 text-lg font-bold tracking-tight text-brand-plum sm:text-xl"
           >
             Set your screening brief
-          </h2>
-          <p className="mt-1 text-sm leading-6 text-brand-plum/65">
-            Choose the focus that matters to your expansion research.
-          </p>
+          </h3>
         </div>
       </div>
 
@@ -101,7 +95,7 @@ export default function GuidedGoalForm({
             </select>
             <ArrowDown
               aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-violet"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-violet"
             />
           </div>
         </FormField>
@@ -125,7 +119,7 @@ export default function GuidedGoalForm({
             </select>
             <ArrowDown
               aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-violet"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-violet"
             />
           </div>
         </FormField>
@@ -133,7 +127,7 @@ export default function GuidedGoalForm({
         <FormField
           label="Income band"
           htmlFor="income-band"
-          note="Rough band based on GDP per person."
+          note="Proxy based on GDP per person."
         >
           <div className="relative">
             <select
@@ -154,7 +148,7 @@ export default function GuidedGoalForm({
             </select>
             <ArrowDown
               aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-violet"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-violet"
             />
           </div>
         </FormField>
@@ -180,22 +174,10 @@ export default function GuidedGoalForm({
             </select>
             <ArrowDown
               aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-violet"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-violet"
             />
           </div>
         </FormField>
-      </div>
-
-      <div className="mt-6 flex items-start gap-3 rounded-2xl bg-brand-lavender p-4">
-        <span
-          aria-hidden="true"
-          className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-coral"
-        />
-        <p className="text-sm leading-6 text-brand-plum/75">
-          Region and income filters narrow the list. Goal and climate choices
-          adjust the score; countries remain grouped, not ranked, within each
-          evidence tier. You can use this form without Gemini or an API key.
-        </p>
       </div>
     </section>
   );
@@ -216,7 +198,7 @@ function FormField({
     <div>
       <label
         htmlFor={htmlFor}
-        className="mb-2 block text-[11px] font-bold uppercase tracking-[0.12em] text-brand-plum/65"
+        className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-brand-plum/65"
       >
         {label}
       </label>
@@ -224,7 +206,7 @@ function FormField({
       {note && (
         <p
           id="income-band-note"
-          className="mt-2 text-xs leading-5 text-brand-plum/55"
+          className="mt-1.5 text-xs leading-5 text-brand-plum/55"
         >
           {note}
         </p>

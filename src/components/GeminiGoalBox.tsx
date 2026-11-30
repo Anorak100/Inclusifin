@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { LoaderCircle, Sparkles } from "lucide-react";
+import { ArrowRight, LoaderCircle, MessageSquareText } from "lucide-react";
 import type { GoalApiResponse, GoalConfig } from "@/lib/types";
 
 interface GeminiGoalBoxProps {
@@ -20,7 +20,7 @@ export default function GeminiGoalBox({
     kind: "status" | "notice";
   } | null>(null);
   const [clarifyingQuestion, setClarifyingQuestion] = useState<string | null>(
-    null
+    null,
   );
   const [summary, setSummary] = useState<string | null>(null);
 
@@ -47,7 +47,8 @@ export default function GeminiGoalBox({
       if (!response.ok || !data.config) {
         setFeedback({
           message:
-            data.error ?? "Gemini could not process that goal. Try the guided form below.",
+            data.error ??
+            "Gemini could not process that goal. Use the manual filters on the right.",
           kind: "notice",
         });
         return;
@@ -58,7 +59,7 @@ export default function GeminiGoalBox({
         setFeedback({
           message:
             data.message ??
-            "Describe a country-level market screening goal, or use the guided form below.",
+            "Describe a country-level market screening goal, or use the manual filters.",
           kind: "notice",
         });
         return;
@@ -69,12 +70,13 @@ export default function GeminiGoalBox({
       setFeedback({
         message:
           data.message ??
-          "Your screening settings were updated. The shortlist is calculated by InclusiFin's scoring engine.",
+          "Screening filters updated. Click Build my shortlist when ready.",
         kind: "status",
       });
     } catch {
       setFeedback({
-        message: "Gemini is unavailable right now. You can still use the guided form below.",
+        message:
+          "AI assistant is unavailable right now. Use the manual filters on the right.",
         kind: "notice",
       });
     } finally {
@@ -85,84 +87,101 @@ export default function GeminiGoalBox({
   return (
     <section
       aria-labelledby="gemini-goal-heading"
-      className="mb-5 rounded-[1.5rem] border border-brand-violet/15 bg-white p-4 shadow-sm sm:rounded-[1.75rem] sm:p-6"
+      className="flex flex-col justify-between rounded-xl bg-brand-plum p-6 text-white shadow-sm sm:p-7"
     >
-      <div className="flex items-center gap-2">
-        <Sparkles aria-hidden="true" className="h-4 w-4 text-brand-violet" />
-        <h2
-          id="gemini-goal-heading"
-          className="text-base font-bold text-brand-plum"
-        >
-          Describe your screening goal
-        </h2>
-        <span className="rounded-full bg-brand-lavender px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-plum/65">
-          Optional AI
-        </span>
-      </div>
-      <p className="mt-2 text-sm leading-6 text-brand-plum/65">
-        Gemini can translate a market-level goal into the filters below. It does
-        not score or rank countries; the deterministic screening engine does.
-      </p>
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start gap-3.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-brand-gold">
+              <MessageSquareText aria-hidden="true" className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-gold">
+                Optional AI Assistant
+              </p>
+              <h3
+                id="gemini-goal-heading"
+                className="mt-1 text-lg font-bold tracking-tight text-white sm:text-xl"
+              >
+                Describe your goal in plain English
+              </h3>
+            </div>
+          </div>
+        </div>
 
-      <form onSubmit={handleSubmit} className="mt-4">
-        <label htmlFor="gemini-goal-prompt" className="sr-only">
-          Describe your market screening goal
-        </label>
-        <textarea
-          id="gemini-goal-prompt"
-          value={prompt}
-          onChange={(event) => setPrompt(event.currentTarget.value)}
-          maxLength={500}
-          rows={3}
-          disabled={loading}
-          placeholder="For example: We are a fintech exploring SME lending in West Africa with a focus on climate readiness."
-          className="w-full resize-y rounded-xl border border-brand-violet/20 bg-brand-lavender/35 px-3 py-2.5 text-sm text-brand-plum placeholder:text-brand-plum/40 focus:border-brand-violet focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-violet/15 disabled:opacity-60"
-        />
-        <div className="mt-2 flex items-center justify-between gap-3">
-          <span className="text-xs text-brand-plum/45" aria-live="polite">
-            {prompt.length}/500
-          </span>
-          <button
-            type="submit"
-            disabled={loading || !prompt.trim()}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-plum px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-violet focus:outline-none focus:ring-2 focus:ring-brand-violet/30 disabled:cursor-not-allowed disabled:opacity-50"
+        <p className="mt-3 text-sm leading-6 text-white/70">
+          Gemini translates your brief into the filters on the right. It never
+          scores or ranks countries itself.
+        </p>
+
+        <form onSubmit={handleSubmit} className="mt-5">
+          <label htmlFor="gemini-goal-prompt" className="sr-only">
+            Describe your market screening goal
+          </label>
+          <textarea
+            id="gemini-goal-prompt"
+            value={prompt}
+            onChange={(event) => setPrompt(event.currentTarget.value)}
+            maxLength={500}
+            rows={4}
+            disabled={loading}
+            placeholder="e.g. We are a fintech exploring SME lending in West Africa with strong climate readiness."
+            className="w-full resize-y rounded-lg border border-white/20 bg-white/10 px-3.5 py-3 text-sm leading-6 text-white placeholder:text-white/45 focus:border-brand-gold focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-brand-gold/25 disabled:opacity-60"
+          />
+
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <span className="text-xs text-white/50" aria-live="polite">
+              {prompt.length}/500
+            </span>
+            <button
+              type="submit"
+              disabled={loading || !prompt.trim()}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-gold px-4 py-2.5 text-sm font-bold text-brand-plum transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-brand-gold/40 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {loading ? (
+                <>
+                  <LoaderCircle
+                    aria-hidden="true"
+                    className="h-4 w-4 animate-spin"
+                  />
+                  Interpreting&hellip;
+                </>
+              ) : (
+                <>
+                  Apply to filters
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+
+        {feedback && (
+          <p
+            role={feedback.kind === "notice" ? "alert" : "status"}
+            className={`mt-4 rounded-lg px-3.5 py-2.5 text-sm leading-5 ${
+              feedback.kind === "notice"
+                ? "bg-brand-coral/20 text-white"
+                : "bg-white/12 text-white"
+            }`}
           >
-            {loading ? (
-              <>
-                <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />
-                Interpreting…
-              </>
-            ) : (
-              <>
-                <Sparkles aria-hidden="true" className="h-4 w-4" />
-                Apply goal
-              </>
-            )}
-          </button>
-        </div>
-      </form>
-
-      {feedback && (
-        <p
-          role={feedback.kind === "notice" ? "alert" : "status"}
-          className={`mt-3 rounded-xl px-3 py-2 text-sm leading-5 ${feedback.kind === "notice" ? "bg-brand-gold/20 text-brand-plum" : "bg-brand-lavender text-brand-plum"}`}
-        >
-          {feedback.message}
-        </p>
-      )}
-      {clarifyingQuestion && (
-        <p className="mt-2 text-sm leading-5 text-brand-plum/70">
-          {clarifyingQuestion}
-        </p>
-      )}
-      {summary && (
-        <div className="mt-3 rounded-xl bg-brand-lavender/70 p-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-violet">
-            Shortlist context
+            {feedback.message}
           </p>
-          <p className="mt-1 text-sm leading-5 text-brand-plum/80">{summary}</p>
-        </div>
-      )}
+        )}
+        {clarifyingQuestion && (
+          <p className="mt-2.5 text-sm leading-5 text-white/80">
+            {clarifyingQuestion}
+          </p>
+        )}
+        {summary && (
+          <div className="mt-4 rounded-lg border border-white/15 bg-white/10 p-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-gold">
+              Shortlist context
+            </p>
+            <p className="mt-1 text-sm leading-5 text-white/85">{summary}</p>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

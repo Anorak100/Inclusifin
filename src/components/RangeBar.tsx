@@ -18,31 +18,41 @@ export default function RangeBar({
   const scaleMax = Math.max(max ?? 0, high, actual, 1);
   const left = Math.min(100, Math.max(0, (low / scaleMax) * 100));
   const right = Math.min(100, Math.max(left, (high / scaleMax) * 100));
-  const dot = Math.min(100, Math.max(0, (actual / scaleMax) * 100));
+  const marker = Math.min(100, Math.max(0, (actual / scaleMax) * 100));
 
   return (
     <div className={className}>
       <div
-        className="relative h-5 rounded-full bg-brand-lavender"
+        className="relative h-6 rounded-md bg-brand-plum/[0.06]"
         role="img"
         aria-label={`Actual ${Math.round(actual)} per 1,000 adults. Likely range ${formatRange(low, high)} per 1,000 adults.`}
       >
+        {/* Peer benchmark range band */}
         <span
           aria-hidden="true"
-          className="absolute inset-y-1 rounded-full bg-brand-violet/25"
-          style={{ left: `${left}%`, width: `${Math.max(1, right - left)}%` }}
+          className="absolute inset-y-1 rounded-sm bg-brand-violet/25 border-x border-brand-violet/50"
+          style={{ left: `${left}%`, width: `${Math.max(2, right - left)}%` }}
         />
+        {/* Observed value marker */}
         <span
           aria-hidden="true"
-          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-brand-plum shadow-sm"
-          style={{ left: `${dot}%` }}
+          className="absolute inset-y-0.5 w-1 -translate-x-1/2 rounded-xs bg-brand-plum shadow-xs"
+          style={{ left: `${marker}%` }}
         />
       </div>
-      <div className="mt-2 flex items-center justify-between gap-3 text-xs text-brand-plum/65">
-        <span>Actual: {Math.round(actual)}</span>
-        <span>Likely range: {formatRange(low, high)}</span>
+      <div className="mt-2.5 flex items-center justify-between gap-3 text-xs font-medium text-brand-plum/70">
+        <span className="inline-flex items-center gap-1.5">
+          <span aria-hidden="true" className="h-2.5 w-1 bg-brand-plum" />
+          Observed: <strong className="font-bold text-brand-plum">{Math.round(actual)}</strong>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span aria-hidden="true" className="h-2.5 w-3 rounded-[2px] bg-brand-violet/30 border border-brand-violet/50" />
+          Peer range: <strong className="font-bold text-brand-plum">{formatRange(low, high)}</strong>
+        </span>
       </div>
-      <div className="sr-only">Actual is the dot. The shaded band is the likely range.</div>
+      <div className="sr-only">
+        Observed value is the vertical marker. The shaded band is the peer benchmark range.
+      </div>
     </div>
   );
 }

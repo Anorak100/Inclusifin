@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { DEFAULT_GOAL_CONFIG } from "@/lib/validation";
 import type { GoalConfig } from "@/lib/types";
 import GuidedGoalForm from "@/components/GuidedGoalForm";
@@ -26,48 +27,61 @@ export default function ScreeningWorkspace() {
   }
 
   return (
-    <>
-      <div className="min-w-0 lg:sticky lg:top-8">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-violet">
-          Your next step
-        </p>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-brand-plum sm:text-4xl">
-          Start with your research goal.
-        </h2>
-        <p className="mt-3 text-sm leading-6 text-brand-plum/70">
-          Set a goal, region, income proxy and climate emphasis. The screening
-          form works without an AI key.
-        </p>
-        <details className="group mt-5 rounded-2xl border border-brand-violet/15 bg-white p-4">
-          <summary className="min-h-11 cursor-pointer list-none py-2 text-sm font-semibold text-brand-plum marker:hidden focus-visible:rounded-md [&::-webkit-details-marker]:hidden">
-            <span className="flex items-center justify-between gap-3">
-              Or describe your goal in plain English (Optional AI)
-              <span
-                aria-hidden="true"
-                className="text-brand-violet transition group-open:rotate-180"
-              >
-                +
-              </span>
-            </span>
-          </summary>
-          <div className="mt-3 border-t border-brand-violet/10 pt-4">
-            <GeminiGoalBox
-              currentConfig={config}
-              onConfigChange={handleConfigChange}
-            />
+    <div>
+      {/* Section Header */}
+      <div className="max-w-2xl">
+        <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1" aria-hidden="true">
+            <span className="h-2 w-2 bg-brand-violet" />
+            <span className="h-2 w-2 bg-brand-gold" />
+            <span className="h-2 w-2 bg-brand-coral" />
           </div>
-        </details>
-      </div>
-      <div className="min-w-0 rounded-[1.5rem] border border-brand-violet/10 bg-white p-3 shadow-[0_18px_60px_-36px_rgba(30,17,71,0.28)] sm:rounded-[1.75rem] sm:p-7">
-        <GuidedGoalForm config={config} onChange={handleConfigChange} />
-        <button
-          type="button"
-          onClick={findMarkets}
-          className="mt-5 flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-plum px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-violet focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet sm:w-auto"
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-violet">
+            Start market screening
+          </p>
+        </div>
+        <h2
+          id="screening-heading"
+          className="mt-2.5 text-2xl font-bold tracking-tight text-brand-plum sm:text-3xl lg:text-4xl"
         >
-          Build my shortlist
-        </button>
+          Describe your goal, or set filters directly.
+        </h2>
+        <p className="mt-3 text-base leading-7 text-brand-plum/65">
+          Use the optional AI assistant to translate a plain-English brief into
+          filters, or configure the screening parameters yourself. Both stay in
+          sync and run on InclusiFin&apos;s deterministic scoring engine.
+        </p>
       </div>
-    </>
+
+      {/* Two-Card Workspace */}
+      <div className="mt-8 grid gap-6 lg:grid-cols-[0.92fr_1.08fr] lg:items-stretch">
+        <GeminiGoalBox
+          currentConfig={config}
+          onConfigChange={handleConfigChange}
+        />
+
+        <div className="flex min-w-0 flex-col justify-between rounded-xl border border-brand-plum/12 bg-white p-6 shadow-sm sm:p-7">
+          <GuidedGoalForm config={config} onChange={handleConfigChange} />
+
+          <div className="mt-6 flex flex-col gap-4 border-t border-brand-plum/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs leading-5 text-brand-plum/60">
+              Countries are grouped into evidence tiers, not ranked within a
+              tier.
+            </p>
+            <button
+              type="button"
+              onClick={findMarkets}
+              className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-violet px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet"
+            >
+              Build my shortlist
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
