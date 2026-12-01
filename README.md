@@ -2,6 +2,8 @@
 
 **Inclusive Financial Solutions**
 
+## [LIVE DEMO: inclusifin.vercel.app](https://inclusifin.vercel.app)
+
 InclusiFin is a B2B market-screening and benchmark intelligence system for
 financial expansion and sustainability screening. It compares observed
 borrower access with peer economies, adds climate context, and helps teams
